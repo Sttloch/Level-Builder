@@ -86,7 +86,21 @@ namespace LevelBuilder
                 var door = t != null ? t.GetComponent<Door>() : null;
                 if (door != null) return door;
             }
+            // Saved copies (converted floors): a Door with a relay for this opening.
+            foreach (var relay in GetComponentsInChildren<DoorEventRelay>(true))
+                if (relay.openingId == openingId && relay.building == B && !IsUnderGeneratedFloor(relay.transform))
+                {
+                    var door = relay.GetComponent<Door>();
+                    if (door != null) return door;
+                }
             return null;
+        }
+
+        bool IsUnderGeneratedFloor(Transform t)
+        {
+            for (; t != null && t != transform; t = t.parent)
+                if (t.parent == transform && IsGeneratedFloor(t, out _)) return true;
+            return false;
         }
 
         // Last resort when no material was serialized (e.g. component added from code in a player).
@@ -483,23 +497,12 @@ namespace LevelBuilder
             door.leaf = leaf.transform;
             door.leafSize = size;
             door.EnsureTrigger();
-            // Look the opening up by id when invoked: building.data may have been replaced (Undo) since generation.
-            var bld = B;
-            string floorId = f.id, openingId = o.id;
-            door.onOpened.AddListener(() => Forward(bld, floorId, openingId, true));
-            door.onClosed.AddListener(() => Forward(bld, floorId, openingId, false));
+            // The relay looks the opening up by id when invoked: building.data may have been replaced (Undo).
+            var relay = go.AddComponent<DoorEventRelay>();
+            relay.building = B;
+            relay.floorId = f.id;
+            relay.openingId = o.id;
             go.SetActive(true);
-        }
-
-        static void Forward(Building bld, string floorId, string openingId, bool opened)
-        {
-            if (bld == null || bld.data == null) return;
-            var f = bld.data.floors.Find(x => x != null && x.id == floorId);
-            if (f == null) return;
-            var (_, o) = bld.data.FindOpening(f, openingId);
-            if (o == null || o.door == null) return;
-            var ev = opened ? o.door.onOpened : o.door.onClosed;
-            ev?.Invoke();
         }
 
         void BuildWindow(Transform parent, WallOpening o, Vector3 pos, Quaternion rot)

@@ -30,8 +30,8 @@ namespace LevelBuilder.Editor
             var f = b.data.floors[floorIndex];
             Undo.IncrementCurrentGroup();
             int group = Undo.GetCurrentGroup();
-            var t = b.transform.Find(ConvertedName(floorIndex));
-            if (t != null) Undo.DestroyObjectImmediate(t.gameObject);
+            foreach (var m in b.GetComponentsInChildren<ConvertedFloorMarker>(true))
+                if (m != null && m.floorId == f.id) Undo.DestroyObjectImmediate(m.gameObject);
             BuildingEditorUtil.Mutate(b, "Volver a generar planta", floorIndex, () => b.convertedFloors.Remove(f.id));
             Undo.CollapseUndoOperations(group);
         }

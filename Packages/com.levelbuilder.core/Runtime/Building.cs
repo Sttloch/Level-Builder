@@ -14,6 +14,13 @@ namespace LevelBuilder
         /// <summary>Ids of floors converted to editable meshes (ProBuilder): the renderer no longer generates them.</summary>
         public List<string> convertedFloors = new List<string>();
 
+        /// <summary>Drops converted ids whose floor no longer exists (e.g. after removing the top floor).</summary>
+        public void PruneConvertedFloors()
+        {
+            if (convertedFloors == null || data == null) return;
+            convertedFloors.RemoveAll(id => data.FloorIndex(id) < 0);
+        }
+
         /// <summary>True if the floor at this index has been converted (its generation is skipped).</summary>
         public bool IsConverted(int floorIndex)
         {

@@ -20,7 +20,8 @@ public class ProBuilderConverterTests
         var r = go.AddComponent<BuildingRenderer>();
         var b = go.GetComponent<Building>();
         var f = b.data.AddFloor();
-        b.data.AddSegment(f, new Vector2(0, 0), new Vector2(4, 0));
+        var south = b.data.AddSegment(f, new Vector2(0, 0), new Vector2(4, 0))[0];
+        var o = b.data.AddOpening(f, south.id, new WallOpening { type = OpeningType.Door, center = 2f, width = 0.9f, height = 2.1f });
         b.data.AddSegment(f, new Vector2(4, 0), new Vector2(4, 4));
         b.data.AddSegment(f, new Vector2(4, 4), new Vector2(0, 4));
         b.data.AddSegment(f, new Vector2(0, 4), new Vector2(0, 0));
@@ -40,9 +41,14 @@ public class ProBuilderConverterTests
         Assert.AreEqual(mats, walls.GetComponent<MeshRenderer>().sharedMaterials.Length);
         Assert.AreEqual(subs, walls.GetComponent<MeshFilter>().sharedMesh.subMeshCount);
         Assert.Contains(f.id, b.convertedFloors);
+        Assert.AreEqual(f.id, root.GetComponent<ConvertedFloorMarker>().floorId);
+        var door = root.transform.Find("Doors/" + o.id).GetComponent<Door>();
+        Assert.IsNotNull(door);
+        Assert.IsNotNull(door.GetComponent<DoorEventRelay>());
         r.Regenerate();
         Assert.IsNull(go.transform.Find("Floor 0"));
         Assert.IsNotNull(go.transform.Find("Planta 0 (ProBuilder)"));
+        Assert.AreSame(door, r.FindDoor(o.id));
     }
 }
 #endif

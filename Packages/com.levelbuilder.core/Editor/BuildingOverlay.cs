@@ -179,6 +179,7 @@ namespace LevelBuilder.Editor
             BuildingEditorUtil.Mutate(b, "Eliminar planta", b.data.floors.Count - 2, () =>
             {
                 b.data.RemoveTopFloor();
+                b.PruneConvertedFloors();
                 b.activeFloor = Mathf.Clamp(b.activeFloor, 0, b.data.floors.Count - 1);
             });
             WallSelection.Clear();
