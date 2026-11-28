@@ -219,8 +219,11 @@ namespace LevelBuilder
             builtOnce = true;
             ValidateStairs();
             RemoveGenerated(n);
+            // Converted floors are user content now: their generated object goes away and is not rebuilt.
+            for (int i = 0; i < n; i++)
+                if (B.IsConverted(i)) RemoveGeneratedFloor(i);
             foreach (var i in toBuild)
-                if (i >= 0 && i < n) BuildFloorObject(i);
+                if (i >= 0 && i < n && !B.IsConverted(i)) BuildFloorObject(i);
             toBuild.Clear();
         }
 
@@ -246,13 +249,18 @@ namespace LevelBuilder
             }
         }
 
-        void BuildFloorObject(int i)
+        void RemoveGeneratedFloor(int i)
         {
             for (int c = transform.childCount - 1; c >= 0; c--)
             {
                 var t = transform.GetChild(c);
                 if (IsGeneratedFloor(t, out int idx) && idx == i) DestroyFloorObject(t.gameObject);
             }
+        }
+
+        void BuildFloorObject(int i)
+        {
+            RemoveGeneratedFloor(i);
 
             var f = B.data.floors[i];
             bool top = i == B.data.floors.Count - 1;

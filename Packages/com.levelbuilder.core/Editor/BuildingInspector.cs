@@ -11,6 +11,31 @@ namespace LevelBuilder.Editor
     {
         bool showRaw;
 
+        /// <summary>
+        /// Set by the optional ProBuilder assembly (only when com.unity.probuilder is installed): asks for confirmation
+        /// and converts the floor at the given index. Null: no "Convertir a ProBuilder" button.
+        /// </summary>
+        public static System.Action<Building, int> ConvertFloorHandler;
+
+        /// <summary>Name of the saved object a converted floor becomes.</summary>
+        public static string ConvertedName(int floorIndex) => "Planta " + floorIndex + " (ProBuilder)";
+
+        /// <summary>
+        /// Deletes the converted object of the floor (if any) and returns the floor to parametric generation, with Undo.
+        /// No confirmation: callers ask first.
+        /// </summary>
+        public static void Unconvert(Building b, int floorIndex)
+        {
+            if (b == null || floorIndex < 0 || floorIndex >= b.data.floors.Count) return;
+            var f = b.data.floors[floorIndex];
+            Undo.IncrementCurrentGroup();
+            int group = Undo.GetCurrentGroup();
+            var t = b.transform.Find(ConvertedName(floorIndex));
+            if (t != null) Undo.DestroyObjectImmediate(t.gameObject);
+            BuildingEditorUtil.Mutate(b, "Volver a generar planta", floorIndex, () => b.convertedFloors.Remove(f.id));
+            Undo.CollapseUndoOperations(group);
+        }
+
         // Cached once per Layout pass (OpeningLayout.Compute solves the wall joins).
         Dictionary<string, List<OpeningRect>> openingLayout;
         FloorData openingLayoutFloor;
@@ -86,6 +111,24 @@ namespace LevelBuilder.Editor
                     float slab = EditorGUILayout.DelayedFloatField("Forjado", f.slabThickness);
                     if (EditorGUI.EndChangeCheck())
                         BuildingEditorUtil.Mutate(b, "Grosor de forjado", -1, () => f.slabThickness = Mathf.Max(0.01f, slab));
+
+                    if (b.IsConverted(i))
+                    {
+                        EditorGUILayout.HelpBox("Planta convertida: ya no se genera desde los datos.", MessageType.Info);
+                        if (GUILayout.Button("Volver a generar")
+                            && EditorUtility.DisplayDialog("Volver a generar",
+                                "Se borrará el objeto convertido \"" + ConvertedName(i) + "\" y sus cambios. ¿Continuar?",
+                                "Volver a generar", "Cancelar"))
+                        {
+                            Unconvert(b, i);
+                            GUIUtility.ExitGUI();
+                        }
+                    }
+                    else if (ConvertFloorHandler != null && GUILayout.Button("Convertir a ProBuilder"))
+                    {
+                        ConvertFloorHandler(b, i);
+                        GUIUtility.ExitGUI();
+                    }
                 }
             }
 

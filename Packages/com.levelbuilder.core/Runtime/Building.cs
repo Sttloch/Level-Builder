@@ -11,6 +11,17 @@ namespace LevelBuilder
         public BuildingData data = new BuildingData();
         public int activeFloor;
         public MaterialLibrary library;
+        /// <summary>Ids of floors converted to editable meshes (ProBuilder): the renderer no longer generates them.</summary>
+        public List<string> convertedFloors = new List<string>();
+
+        /// <summary>True if the floor at this index has been converted (its generation is skipped).</summary>
+        public bool IsConverted(int floorIndex)
+        {
+            if (convertedFloors == null || convertedFloors.Count == 0 || data == null) return false;
+            if (floorIndex < 0 || floorIndex >= data.floors.Count) return false;
+            var f = data.floors[floorIndex];
+            return f != null && convertedFloors.Contains(f.id);
+        }
 
         public event Action Changed;
 
