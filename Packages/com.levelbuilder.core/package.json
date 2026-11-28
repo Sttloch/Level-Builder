@@ -3,5 +3,12 @@
   "version": "0.1.0",
   "displayName": "Level Builder",
   "unity": "2022.3",
-  "description": "Parametric level and building builder for the Unity editor."
+  "description": "Parametric level and building builder for the Unity editor.",
+  "samples": [
+    {
+      "displayName": "Edificio de ejemplo",
+      "description": "Dos plantas con puertas, ventanas, escalera, balcón y materiales.",
+      "path": "Samples~/EdificioDeEjemplo"
+    }
+  ]
 }
