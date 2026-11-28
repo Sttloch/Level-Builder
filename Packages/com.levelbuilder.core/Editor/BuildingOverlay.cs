@@ -21,6 +21,7 @@ namespace LevelBuilder.Editor
         {
             var b = Selected();
             if (b == null || b.data == null) return;
+            if (b.baked) { MeshBaker.DrawBakedControls(b); return; } // no edits while baked
             var data = b.data;
 
             using (new EditorGUILayout.VerticalScope(GUILayout.MinWidth(200)))
@@ -165,6 +166,7 @@ namespace LevelBuilder.Editor
 
         internal static void AddFloor(Building b)
         {
+            if (b == null || b.baked) return;
             BuildingEditorUtil.Mutate(b, "Añadir planta", b.data.floors.Count, () =>
             {
                 b.data.AddFloor();
@@ -175,6 +177,7 @@ namespace LevelBuilder.Editor
 
         internal static void RemoveTopFloor(Building b)
         {
+            if (b == null || b.baked) return;
             if (b.data.floors.Count <= 1) return;
             BuildingEditorUtil.Mutate(b, "Eliminar planta", b.data.floors.Count - 2, () =>
             {
@@ -189,6 +192,7 @@ namespace LevelBuilder.Editor
 
         internal static void SetFloorHeight(Building b, int index, float height)
         {
+            if (b == null || b.baked) return;
             height = Mathf.Max(0.5f, height);
             BuildingEditorUtil.Mutate(b, "Altura de planta", -1, () => b.data.SetFloorHeight(index, height));
         }

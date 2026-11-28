@@ -40,7 +40,11 @@ namespace LevelBuilder.Editor
                     AssetDatabase.CreateAsset(mesh, path);
                     return mesh;
                 });
-                if (root == null) continue;
+                if (root == null)
+                {
+                    Debug.LogWarning("LevelBuilder: no se pudo hornear la planta " + i + " (" + b.data.floors[i].id + ")", b);
+                    continue;
+                }
                 root.name = BakedName(i);
                 root.AddComponent<BakedFloorMarker>().floorId = b.data.floors[i].id;
                 foreach (var mr in root.GetComponentsInChildren<MeshRenderer>(true))
@@ -68,6 +72,7 @@ namespace LevelBuilder.Editor
         public static void Unbake(Building b, bool deleteAssets)
         {
             if (b == null || b.data == null) return;
+            if (BakedInPrefabAsset(b)) { Debug.LogWarning("LevelBuilder: " + PrefabMessage, b); return; }
             Undo.IncrementCurrentGroup();
             int group = Undo.GetCurrentGroup();
             var assets = new HashSet<string>();
@@ -102,10 +107,32 @@ namespace LevelBuilder.Editor
                 Bake(b);
         }
 
+        public const string PrefabMessage = "Deshornea dentro del prefab (abre el prefab)";
+
+        /// <summary>Baked UI for the inspector and overlay: message and the "Deshornear" button only.</summary>
+        public static void DrawBakedControls(Building b)
+        {
+            EditorGUILayout.HelpBox(BakedMessage + (string.IsNullOrEmpty(b.bakedFolder) ? "" : " (" + b.bakedFolder + ")"), MessageType.Info);
+            if (BakedInPrefabAsset(b)) { EditorGUILayout.HelpBox(PrefabMessage, MessageType.Warning); return; }
+            using (new EditorGUI.DisabledScope(EditorApplication.isPlaying))
+                if (GUILayout.Button("Deshornear")) ConfirmAndUnbake(b);
+        }
+
+        /// <summary>True if a baked root comes from a prefab asset (cannot be deleted from the instance).</summary>
+        public static bool BakedInPrefabAsset(Building b)
+        {
+            if (b == null) return false;
+            foreach (var m in b.GetComponentsInChildren<BakedFloorMarker>(true))
+                if (m != null && PrefabUtility.IsPartOfPrefabInstance(m.gameObject) && !PrefabUtility.IsAddedGameObjectOverride(m.gameObject))
+                    return true;
+            return false;
+        }
+
         /// <summary>Menu/inspector path: confirmation (delete assets or keep them), then unbake.</summary>
         public static void ConfirmAndUnbake(Building b)
         {
             if (b == null) return;
+            if (BakedInPrefabAsset(b)) { EditorUtility.DisplayDialog("Deshornear edificio", PrefabMessage, "Aceptar"); return; }
             int choice = EditorUtility.DisplayDialogComplex("Deshornear edificio",
                 "Se borrarán las copias horneadas y el edificio volverá a generarse desde los datos. ¿Borrar también los assets horneados de " +
                 b.bakedFolder + "? Borrar los assets no se puede deshacer.",

@@ -107,6 +107,29 @@ public class MeshBakerTests
         Assert.IsFalse(AssetDatabase.IsValidFolder(Folder) && AssetDatabase.FindAssets("", new[] { Folder }).Length > 0);
     }
 
+    [Test] public void UndoBake_RestoresParametric()
+    {
+        Build();
+        MeshBaker.Bake(b, Folder);
+        Undo.PerformUndo();
+        Assert.IsFalse(b.baked);
+        r.Regenerate();
+        Assert.IsTrue(HasGenerated());
+        Assert.AreEqual(0, go.GetComponentsInChildren<BakedFloorMarker>(true).Length);
+    }
+
+    [Test] public void UnbakeKeepingAssets_KeepsAssets()
+    {
+        Build();
+        MeshBaker.Bake(b, Folder);
+        int n = AssetDatabase.FindAssets("", new[] { Folder }).Length;
+        Assert.Greater(n, 0);
+        MeshBaker.Unbake(b, false);
+        Assert.IsFalse(b.baked);
+        Assert.IsTrue(HasGenerated());
+        Assert.AreEqual(n, AssetDatabase.FindAssets("", new[] { Folder }).Length);
+    }
+
     [Test] public void BakedPrefab_ReferencesAssets()
     {
         Build();

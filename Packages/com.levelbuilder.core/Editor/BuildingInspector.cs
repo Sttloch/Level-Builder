@@ -74,6 +74,7 @@ namespace LevelBuilder.Editor
             var data = b.data;
 
             EditorGUI.BeginChangeCheck();
+            GUI.enabled = !b.baked;
             var lib = (MaterialLibrary)EditorGUILayout.ObjectField("Biblioteca", b.library, typeof(MaterialLibrary), false);
             if (EditorGUI.EndChangeCheck())
             {
@@ -82,15 +83,16 @@ namespace LevelBuilder.Editor
                 b.MarkDirty();
                 EditorUtility.SetDirty(b);
             }
+            GUI.enabled = true;
             EditorGUILayout.Space();
 
             if (b.baked)
             {
-                EditorGUILayout.HelpBox(MeshBaker.BakedMessage + " (" + b.bakedFolder + ")", MessageType.Info);
-                if (GUILayout.Button("Deshornear")) MeshBaker.ConfirmAndUnbake(b);
+                MeshBaker.DrawBakedControls(b);
                 return; // no edits while baked
             }
-            if (GUILayout.Button("Hornear mallas")) MeshBaker.ConfirmAndBake(b);
+            using (new EditorGUI.DisabledScope(EditorApplication.isPlaying))
+                if (GUILayout.Button("Hornear mallas")) MeshBaker.ConfirmAndBake(b);
             EditorGUILayout.Space();
 
             EditorGUILayout.LabelField("Plantas", EditorStyles.boldLabel);
