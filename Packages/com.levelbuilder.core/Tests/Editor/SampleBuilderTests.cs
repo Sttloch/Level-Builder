@@ -107,6 +107,13 @@ public class PipelineMaterialAdapterTests
         Object.DestroyImmediate(m); Object.DestroyImmediate(lib);
     }
 
+    [Test] public void IsReadOnlyPackageAsset_OnlyForUneditablePackagePaths()
+    {
+        Assert.IsFalse(PipelineMaterialAdapter.IsReadOnlyPackageAsset(null));
+        Assert.IsFalse(PipelineMaterialAdapter.IsReadOnlyPackageAsset(""));
+        Assert.IsFalse(PipelineMaterialAdapter.IsReadOnlyPackageAsset("Assets/Foo.mat"));
+    }
+
     [Test] public void NamesFor_PicksPropertiesPerFamily()
     {
         var b = PipelineMaterialAdapter.NamesFor(PipelineMaterialAdapter.ShaderFamily.BuiltIn);

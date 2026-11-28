@@ -50,6 +50,14 @@ namespace LevelBuilder.Editor
             }
         }
 
+        /// <summary>True for assets under Packages/ that cannot be edited (immutable package contents).</summary>
+        public static bool IsReadOnlyPackageAsset(string assetPath)
+        {
+            return !string.IsNullOrEmpty(assetPath)
+                && assetPath.StartsWith("Packages/", System.StringComparison.Ordinal)
+                && !AssetDatabase.IsOpenForEdit(assetPath);
+        }
+
         /// <summary>Adapts the library's materials to the active pipeline; returns how many changed (with Undo).</summary>
         public static int Adapt(MaterialLibrary lib)
         {
@@ -66,6 +74,7 @@ namespace LevelBuilder.Editor
                 if (m == null || m.shader == null || !seen.Add(m)) continue;
                 var fam = FamilyOf(m.shader.name);
                 if (fam == null || fam.Value == target) continue;
+                if (IsReadOnlyPackageAsset(AssetDatabase.GetAssetPath(m))) continue;
                 var from = NamesFor(fam.Value);
                 Color? color = m.HasProperty(from.color) ? m.GetColor(from.color) : (Color?)null;
                 Texture tex = m.HasProperty(from.mainTex) ? m.GetTexture(from.mainTex) : null;
@@ -85,7 +94,8 @@ namespace LevelBuilder.Editor
                 if (nrm != null && m.HasProperty(to.normal))
                 {
                     m.SetTexture(to.normal, nrm);
-                    m.EnableKeyword(target == ShaderFamily.Hdrp ? "_NORMALMAP_TANGENT_SPACE" : "_NORMALMAP");
+                    m.EnableKeyword("_NORMALMAP");
+                    if (target == ShaderFamily.Hdrp) m.EnableKeyword("_NORMALMAP_TANGENT_SPACE");
                 }
                 EditorUtility.SetDirty(m);
                 n++;
@@ -115,6 +125,7 @@ namespace LevelBuilder.Editor
 
         static void OnSceneOpened(Scene scene, OpenSceneMode mode)
         {
+            if (!scene.isLoaded) return;
             var libs = new HashSet<MaterialLibrary>();
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var b in root.GetComponentsInChildren<Building>(true))

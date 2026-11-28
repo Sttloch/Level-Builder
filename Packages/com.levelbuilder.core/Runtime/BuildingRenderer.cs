@@ -372,8 +372,21 @@ namespace LevelBuilder
 
         // A serialized Built-in "Default-Material" renders pink under a scriptable pipeline: use the pipeline's one.
         Material BaseMaterial =>
-            defaultMaterial == null || (defaultMaterial.name == BuiltinDefaultName && GraphicsSettings.currentRenderPipeline != null)
+            defaultMaterial == null || (IsBuiltinDefault(defaultMaterial) && GraphicsSettings.currentRenderPipeline != null)
                 ? DefaultMaterial() : defaultMaterial;
+
+        // The name is read once per material instance, not per face.
+        Material builtinCheckedFor;
+        bool builtinCheckedResult;
+        bool IsBuiltinDefault(Material m)
+        {
+            if (!ReferenceEquals(builtinCheckedFor, m))
+            {
+                builtinCheckedFor = m;
+                builtinCheckedResult = m.name == BuiltinDefaultName;
+            }
+            return builtinCheckedResult;
+        }
         const string BuiltinDefaultName = "Default-Material";
 
         // Stored material of the face, or the default (missing/destroyed references count as unassigned).

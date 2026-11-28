@@ -17,3 +17,5 @@ TestResults/
 
 # Archives
 *.rar
+
+/dist/
