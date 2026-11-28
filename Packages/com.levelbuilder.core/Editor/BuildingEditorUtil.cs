@@ -9,6 +9,29 @@ namespace LevelBuilder.Editor
     /// <summary>Shared helpers for the building editor tools: plan/world conversion and undoable mutations.</summary>
     public static class BuildingEditorUtil
     {
+        /// <summary>
+        /// Editing tools on a baked building: shows the baked message and eats edit input. Returns true when the
+        /// tool must not edit (call first in OnToolGUI and return).
+        /// </summary>
+        public static bool BakedGuard(Building b)
+        {
+            if (b == null || !b.baked) return false;
+            var e = Event.current;
+            if (e == null) return true;
+            int id = GUIUtility.GetControlID(FocusType.Passive);
+            if (e.type == EventType.Layout) HandleUtility.AddDefaultControl(id);
+            if ((e.type == EventType.MouseDown || e.type == EventType.MouseDrag || e.type == EventType.MouseUp) && e.button == 0) e.Use();
+            else if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Delete || e.keyCode == KeyCode.Backspace || e.keyCode == KeyCode.Return))
+                e.Use();
+            else if (e.type == EventType.Repaint)
+            {
+                Handles.BeginGUI();
+                GUI.Label(new Rect(10, 10, 320, 24), MeshBaker.BakedMessage, EditorStyles.helpBox);
+                Handles.EndGUI();
+            }
+            return true;
+        }
+
         public static int ActiveFloorIndex(Building b)
         {
             if (b == null || b.data == null || b.data.floors.Count == 0) return -1;

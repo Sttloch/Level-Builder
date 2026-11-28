@@ -13,6 +13,10 @@ namespace LevelBuilder
         public MaterialLibrary library;
         /// <summary>Ids of floors converted to editable meshes (ProBuilder): the renderer no longer generates them.</summary>
         public List<string> convertedFloors = new List<string>();
+        /// <summary>Baked: meshes saved as assets in saved copies; the renderer no longer generates anything.</summary>
+        public bool baked;
+        /// <summary>Asset folder of the last bake.</summary>
+        public string bakedFolder;
 
         /// <summary>Drops converted ids whose floor no longer exists (e.g. after removing the top floor).</summary>
         public void PruneConvertedFloors()

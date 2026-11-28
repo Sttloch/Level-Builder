@@ -232,6 +232,8 @@ namespace LevelBuilder
             builtLibrary = B.library;
             builtOnce = true;
             ValidateStairs();
+            // Baked: the saved copies are the building now; leftover generated floors go away, nothing is built.
+            if (B.baked) { RemoveGenerated(-1); toBuild.Clear(); return; }
             RemoveGenerated(n);
             // Converted floors are user content now: their generated object goes away and is not rebuilt.
             for (int i = 0; i < n; i++)

@@ -143,6 +143,7 @@ namespace LevelBuilder.Editor
             if (!(window is SceneView view)) return;
             var b = target as Building;
             if (b == null || b.data == null) return;
+            if (BuildingEditorUtil.BakedGuard(b)) return;
             var e = Event.current;
 
             int id = GUIUtility.GetControlID(ToolHint, FocusType.Passive);

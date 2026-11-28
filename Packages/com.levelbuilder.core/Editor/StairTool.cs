@@ -189,6 +189,7 @@ namespace LevelBuilder.Editor
         {
             if (!(window is SceneView view)) return;
             var b = target as Building;
+            if (BuildingEditorUtil.BakedGuard(b)) return;
             int fi = BuildingEditorUtil.ActiveFloorIndex(b);
             if (fi < 0) return;
             Observe(b);

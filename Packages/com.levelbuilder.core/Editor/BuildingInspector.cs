@@ -84,6 +84,15 @@ namespace LevelBuilder.Editor
             }
             EditorGUILayout.Space();
 
+            if (b.baked)
+            {
+                EditorGUILayout.HelpBox(MeshBaker.BakedMessage + " (" + b.bakedFolder + ")", MessageType.Info);
+                if (GUILayout.Button("Deshornear")) MeshBaker.ConfirmAndUnbake(b);
+                return; // no edits while baked
+            }
+            if (GUILayout.Button("Hornear mallas")) MeshBaker.ConfirmAndBake(b);
+            EditorGUILayout.Space();
+
             EditorGUILayout.LabelField("Plantas", EditorStyles.boldLabel);
             int active = BuildingEditorUtil.ActiveFloorIndex(b);
             for (int i = 0; i < data.floors.Count; i++)
