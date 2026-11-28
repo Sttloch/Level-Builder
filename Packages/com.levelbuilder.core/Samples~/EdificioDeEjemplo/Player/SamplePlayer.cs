@@ -7,7 +7,7 @@ namespace LevelBuilder.Samples
 {
     /// <summary>
     /// Minimal first-person player for the sample: WASD to walk, mouse to look, Space to jump, Esc frees the
-    /// cursor. Doors open by proximity or with E (handled by the doors, which look for the "Player" tag).
+    /// cursor and a click locks it again. Doors open by proximity or with E (handled by the doors, which look for the "Player" tag).
     /// Works with the legacy Input Manager and/or the new Input System.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -33,8 +33,10 @@ namespace LevelBuilder.Samples
 
         void Update()
         {
-            ReadInput(out var move, out var look, out bool jump, out bool release);
+            ReadInput(out var move, out var look, out bool jump, out bool release, out bool click);
             if (release) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+            else if (click && Cursor.lockState != CursorLockMode.Locked) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+            if (Cursor.lockState != CursorLockMode.Locked) look = Vector2.zero;
 
             transform.Rotate(0f, look.x * lookSensitivity, 0f);
             pitch = Mathf.Clamp(pitch - look.y * lookSensitivity, -85f, 85f);
@@ -49,9 +51,10 @@ namespace LevelBuilder.Samples
             cc.Move((dir * speed + Vector3.up * vertical) * Time.deltaTime);
         }
 
-        static void ReadInput(out Vector2 move, out Vector2 look, out bool jump, out bool release)
+        static void ReadInput(out Vector2 move, out Vector2 look, out bool jump, out bool release, out bool click)
         {
-            move = Vector2.zero; look = Vector2.zero; jump = false; release = false;
+            move = Vector2.zero; look = Vector2.zero; jump = false; release = false; click = false;
+            bool newLook = false;
 #if LEVELBUILDER_INPUT_SYSTEM && ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current;
             if (kb != null)
@@ -62,11 +65,17 @@ namespace LevelBuilder.Samples
                 release |= kb.escapeKey.wasPressedThisFrame;
             }
             var mouse = Mouse.current;
-            if (mouse != null) look += mouse.delta.ReadValue() * 0.05f;
+            if (mouse != null)
+            {
+                look += mouse.delta.ReadValue() * 0.05f;
+                click |= mouse.leftButton.wasPressedThisFrame;
+                newLook = true;
+            }
 #endif
 #if ENABLE_LEGACY_INPUT_MANAGER
             move += new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-            look += new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
+            if (!newLook) look += new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")); // no double count
+            click |= Input.GetMouseButtonDown(0);
             jump |= Input.GetKeyDown(KeyCode.Space);
             release |= Input.GetKeyDown(KeyCode.Escape);
 #endif

@@ -12,7 +12,7 @@ namespace LevelBuilder.Editor
     {
         public enum MapKind { Albedo, Normal, Roughness, Metallic, Occlusion, Height, Unknown }
 
-        enum Pipeline { BuiltIn, Urp, Hdrp }
+        internal enum Pipeline { BuiltIn, Urp, Hdrp }
 
         static readonly Dictionary<string, MapKind> Suffixes = new Dictionary<string, MapKind>(StringComparer.OrdinalIgnoreCase)
         {
@@ -90,7 +90,7 @@ namespace LevelBuilder.Editor
             return result;
         }
 
-        static Pipeline DetectPipeline()
+        internal static Pipeline DetectPipeline()
         {
             var rp = GraphicsSettings.currentRenderPipeline;
             if (rp == null) return Pipeline.BuiltIn;

@@ -21,6 +21,9 @@ namespace LevelBuilder
 
         public List<Entry> entries = new List<Entry>();
         public string saveFolder = "Assets/LevelBuilder/Materiales";
+        /// <summary>Editor: when a scene with a Building using this library opens, its materials are switched to the
+        /// active render pipeline's Lit shader (Built-in Standard &lt;-&gt; URP/HDRP Lit).</summary>
+        public bool adaptToPipeline;
 
         public Entry Find(Material m)
         {

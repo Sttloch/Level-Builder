@@ -94,3 +94,28 @@ public class SampleBuilderTests
         Assert.AreEqual(b.data.floors[1].elevation + cc.height * 0.5f + cc.skinWidth, end.y, 0.1f, "on floor 1");
     }
 }
+
+public class PipelineMaterialAdapterTests
+{
+    [Test] public void Adapt_UnderBuiltIn_IsNoOp()
+    {
+        var lib = ScriptableObject.CreateInstance<MaterialLibrary>();
+        var m = new Material(Shader.Find("Standard"));
+        lib.Add(m, "x");
+        Assert.AreEqual(0, PipelineMaterialAdapter.Adapt(lib));
+        Assert.AreEqual("Standard", m.shader.name);
+        Object.DestroyImmediate(m); Object.DestroyImmediate(lib);
+    }
+
+    [Test] public void NamesFor_PicksPropertiesPerFamily()
+    {
+        var b = PipelineMaterialAdapter.NamesFor(PipelineMaterialAdapter.ShaderFamily.BuiltIn);
+        var u = PipelineMaterialAdapter.NamesFor(PipelineMaterialAdapter.ShaderFamily.Urp);
+        var h = PipelineMaterialAdapter.NamesFor(PipelineMaterialAdapter.ShaderFamily.Hdrp);
+        Assert.AreEqual(("Standard", "_Color", "_MainTex", "_BumpMap"), (b.shader, b.color, b.mainTex, b.normal));
+        Assert.AreEqual(("Universal Render Pipeline/Lit", "_BaseColor", "_BaseMap", "_BumpMap"), (u.shader, u.color, u.mainTex, u.normal));
+        Assert.AreEqual(("HDRP/Lit", "_BaseColor", "_BaseColorMap", "_NormalMap"), (h.shader, h.color, h.mainTex, h.normal));
+        Assert.AreEqual(PipelineMaterialAdapter.ShaderFamily.Urp, PipelineMaterialAdapter.FamilyOf("Universal Render Pipeline/Lit"));
+        Assert.IsNull(PipelineMaterialAdapter.FamilyOf("Unlit/Color"));
+    }
+}

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -30,6 +32,9 @@ namespace Dev
             }
 
             var lib = DefaultLibrary.CreateOrGet(Temp);
+            lib.saveFolder = "Assets/LevelBuilder/Materiales"; // the temp folder does not exist once imported
+            lib.adaptToPipeline = true; // Standard materials switch to URP/HDRP Lit when the scene opens
+            EditorUtility.SetDirty(lib);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var light = new GameObject("Directional Light").AddComponent<Light>();
@@ -63,13 +68,15 @@ namespace Dev
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             Directory.CreateDirectory(Target);
+            var oldGuids = ReadGuids(Target); // relative path -> guid of the previous generation
             foreach (var e in Directory.GetFileSystemEntries(Target))
             {
                 var n = Path.GetFileName(e);
                 if (n == "Player" || n == "Player.meta") continue;
                 if (Directory.Exists(e)) Directory.Delete(e, true); else File.Delete(e);
             }
-            CopyDir(Temp, Target, false); // Player comes back with the .meta files Unity gave it (stable from then on)
+            CopyDir(Temp, Target); // Player comes back with the .meta files Unity gave it (stable from then on)
+            KeepGuids(oldGuids);
             AssetDatabase.DeleteAsset(Temp);
             AssetDatabase.Refresh();
             Debug.Log("SampleGenerator: muestra regenerada en " + Target);
@@ -79,25 +86,50 @@ namespace Dev
         public static void Prepare()
         {
             Directory.CreateDirectory(Temp);
-            CopyDir(Target + "/Player", Temp + "/Player", false);
+            CopyDir(Target + "/Player", Temp + "/Player");
             if (File.Exists(Target + "/Player.meta")) File.Copy(Target + "/Player.meta", Temp + "/Player.meta", true);
             AssetDatabase.Refresh();
         }
 
-        static void CopyDir(string from, string to, bool skipPlayer)
+        static Dictionary<string, string> ReadGuids(string root)
+        {
+            var map = new Dictionary<string, string>();
+            foreach (var meta in Directory.GetFiles(root, "*.meta", SearchOption.AllDirectories))
+            {
+                var line = File.ReadAllLines(meta).FirstOrDefault(l => l.StartsWith("guid: "));
+                if (line != null) map[meta.Substring(root.Length).Replace(Path.DirectorySeparatorChar, '/')] = line.Substring(6).Trim();
+            }
+            return map;
+        }
+
+        /// <summary>Regenerated assets get new GUIDs: put back the previous ones (metas and references in text
+        /// assets) so the committed sample only changes where its content does.</summary>
+        static void KeepGuids(Dictionary<string, string> oldGuids)
+        {
+            var swap = new Dictionary<string, string>();
+            foreach (var kv in ReadGuids(Target))
+                if (oldGuids.TryGetValue(kv.Key, out var old) && old != kv.Value) swap[kv.Value] = old;
+            if (swap.Count == 0) return;
+            foreach (var f in Directory.GetFiles(Target, "*", SearchOption.AllDirectories))
+            {
+                var ext = Path.GetExtension(f);
+                if (ext != ".meta" && ext != ".unity" && ext != ".asset" && ext != ".mat") continue;
+                var text = File.ReadAllText(f);
+                var t2 = text;
+                foreach (var kv in swap) t2 = t2.Replace(kv.Key, kv.Value);
+                if (t2 != text) File.WriteAllText(f, t2);
+            }
+        }
+
+        static void CopyDir(string from, string to)
         {
             Directory.CreateDirectory(to);
             foreach (var f in Directory.GetFiles(from))
             {
-                var n = Path.GetFileName(f);
-                if (skipPlayer && n == "Player.meta") continue;
-                File.Copy(f, Path.Combine(to, n), true);
+                File.Copy(f, Path.Combine(to, Path.GetFileName(f)), true);
             }
             foreach (var d in Directory.GetDirectories(from))
-            {
-                if (skipPlayer && Path.GetFileName(d) == "Player") continue;
-                CopyDir(d, Path.Combine(to, Path.GetFileName(d)), false);
-            }
+                CopyDir(d, Path.Combine(to, Path.GetFileName(d)));
         }
     }
 }

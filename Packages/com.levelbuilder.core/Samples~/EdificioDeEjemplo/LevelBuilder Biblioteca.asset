@@ -29,4 +29,5 @@ MonoBehaviour:
     category: Greybox
     material: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
     size: {x: 1, y: 1}
-  saveFolder: Assets/__SampleBuild/Materiales
+  saveFolder: Assets/LevelBuilder/Materiales
+  adaptToPipeline: 1

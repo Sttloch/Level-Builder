@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &495634180
+--- !u!1 &833894919
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,585 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 495634182}
-  - component: {fileID: 495634181}
+  - component: {fileID: 833894922}
+  - component: {fileID: 833894921}
+  - component: {fileID: 833894920}
+  m_Layer: 0
+  m_Name: Edificio de ejemplo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &833894920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833894919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31647680290744dbe3d03a22f11ace, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultMaterial: {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  glassMaterial: {fileID: 0}
+--- !u!114 &833894921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833894919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57513faacee5b9c489bdd1ca5a5a555f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data:
+    floors:
+    - id: fb45b1326eed4c47b27af56fa9923a25
+      name: Planta 0
+      elevation: 0
+      height: 3
+      slabThickness: 0.2
+      nodes:
+      - id: df5aa90518594f0ba56acb29b6d05e00
+        position: {x: 0, y: 0}
+        linkedBelowId: 
+      - id: 75be8340b85046d38fe4f8e5dbe24bbc
+        position: {x: 10, y: 0}
+        linkedBelowId: 
+      - id: ae2cce951b444f669b156f153adf8e41
+        position: {x: 10, y: 8}
+        linkedBelowId: 
+      - id: 2ba760097dbb4d2b885228c7b94f98c9
+        position: {x: 0, y: 8}
+        linkedBelowId: 
+      - id: 5f08c5398a9242d493e2238bc515e404
+        position: {x: 5, y: 0}
+        linkedBelowId: 
+      - id: bfa82f25ea5c4b84a86f64c386539313
+        position: {x: 5, y: 8}
+        linkedBelowId: 
+      segments:
+      - id: be942eb3f23847f4bedd8b1247c972ce
+        startNodeId: df5aa90518594f0ba56acb29b6d05e00
+        endNodeId: 5f08c5398a9242d493e2238bc515e404
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: bc0261e8902f4abda7cef58eff976d21
+          type: 0
+          center: 2.5
+          width: 0.9
+          height: 2.1
+          sill: 0
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: f7a572e0e67b49b98dd0c6c182b51c14
+        startNodeId: 75be8340b85046d38fe4f8e5dbe24bbc
+        endNodeId: ae2cce951b444f669b156f153adf8e41
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 07dc87fab8a44a90a2fe75e01868d78c
+        startNodeId: ae2cce951b444f669b156f153adf8e41
+        endNodeId: bfa82f25ea5c4b84a86f64c386539313
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: 499a09c2d71641a18d19fdc309501643
+          type: 1
+          center: 2.5
+          width: 1.2
+          height: 1.2
+          sill: 0.9
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 0}
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 46808b4c35a24c65bd493f66f0a06a2a
+        startNodeId: 2ba760097dbb4d2b885228c7b94f98c9
+        endNodeId: df5aa90518594f0ba56acb29b6d05e00
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: e4adeedeb3cb4371b069b94901dab034
+        startNodeId: 5f08c5398a9242d493e2238bc515e404
+        endNodeId: 75be8340b85046d38fe4f8e5dbe24bbc
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: bbcacca0bbbb491bb151e7a9b115f5f3
+        startNodeId: bfa82f25ea5c4b84a86f64c386539313
+        endNodeId: 2ba760097dbb4d2b885228c7b94f98c9
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: d6e6ed9a34e1464498a1ec6027669520
+          type: 1
+          center: 2.5
+          width: 1.2
+          height: 1.2
+          sill: 0.9
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 0}
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 167295dd64b94cdbb44b9b283b988175
+        startNodeId: 5f08c5398a9242d493e2238bc515e404
+        endNodeId: bfa82f25ea5c4b84a86f64c386539313
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: 49c321a0ccb3459b8f38983bffe03bca
+          type: 0
+          center: 6
+          width: 0.9
+          height: 2.1
+          sill: 0
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
+        materials:
+          left: {fileID: 2100000, guid: 7682d33ff69579548874c4b9496b5069, type: 2}
+          right: {fileID: 2100000, guid: 7682d33ff69579548874c4b9496b5069, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      regionPaints:
+      - seed: {x: 2.5, y: 4}
+        floor: {fileID: 2100000, guid: 24ee1e70c0c4440489d322be244659dd, type: 2}
+        ceiling: {fileID: 0}
+        edge: {fileID: 0}
+      - seed: {x: 7.5, y: 4}
+        floor: {fileID: 2100000, guid: 24ee1e70c0c4440489d322be244659dd, type: 2}
+        ceiling: {fileID: 0}
+        edge: {fileID: 0}
+    - id: 155d026ab0104123ad4bd6cbe82cf192
+      name: Planta 1
+      elevation: 3
+      height: 3
+      slabThickness: 0.2
+      nodes:
+      - id: 586c6b4ac59747f694579a5fac9e5525
+        position: {x: 0, y: 0}
+        linkedBelowId: df5aa90518594f0ba56acb29b6d05e00
+      - id: 4cc5045969574eaf91cb8f201b3bbc79
+        position: {x: 5, y: 0}
+        linkedBelowId: 5f08c5398a9242d493e2238bc515e404
+      - id: e99be940da6143ba97aac90164cf4b41
+        position: {x: 10, y: 0}
+        linkedBelowId: 75be8340b85046d38fe4f8e5dbe24bbc
+      - id: b0409aaf2a574d469c0bdd105144ee57
+        position: {x: 10, y: 8}
+        linkedBelowId: ae2cce951b444f669b156f153adf8e41
+      - id: c3031faec647495dbe08ac3d1b37681d
+        position: {x: 5, y: 8}
+        linkedBelowId: bfa82f25ea5c4b84a86f64c386539313
+      - id: 6c32868484954accb535384898d9ccbc
+        position: {x: 0, y: 8}
+        linkedBelowId: 2ba760097dbb4d2b885228c7b94f98c9
+      - id: fa68754efd9a4c1c8ef1e82880c4f7b0
+        position: {x: 6, y: 0}
+        linkedBelowId: 
+      - id: 89f05786306b4214b2674c42bfe2db04
+        position: {x: 6, y: -2}
+        linkedBelowId: 
+      - id: 8bfc0da6a52c4e65ae725264ccf708a9
+        position: {x: 9, y: -2}
+        linkedBelowId: 
+      - id: a3076d3e70a04cfdb12bfb0b92c738f1
+        position: {x: 9, y: 0}
+        linkedBelowId: 
+      segments:
+      - id: 219f193f08d64c48a035a6b86ac682df
+        startNodeId: 586c6b4ac59747f694579a5fac9e5525
+        endNodeId: 4cc5045969574eaf91cb8f201b3bbc79
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: 63652d341bf74ce5b90cbc161630662b
+          type: 1
+          center: 3
+          width: 1.2
+          height: 1.2
+          sill: 0.9
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 0}
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 993a621a94e44e6780f93d60faf8e544
+        startNodeId: e99be940da6143ba97aac90164cf4b41
+        endNodeId: b0409aaf2a574d469c0bdd105144ee57
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: bd939e510b734234934a1807ccb985f2
+        startNodeId: b0409aaf2a574d469c0bdd105144ee57
+        endNodeId: c3031faec647495dbe08ac3d1b37681d
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: 0ed51cd37bdb4819913012c7d3427dc8
+          type: 1
+          center: 2.5
+          width: 1.2
+          height: 1.2
+          sill: 0.9
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 0}
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: c85ce37d31704246a30027f44f794dfd
+        startNodeId: 6c32868484954accb535384898d9ccbc
+        endNodeId: 586c6b4ac59747f694579a5fac9e5525
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 5f8b186d33b140bab5613671963d8775
+        startNodeId: 4cc5045969574eaf91cb8f201b3bbc79
+        endNodeId: fa68754efd9a4c1c8ef1e82880c4f7b0
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: f0d317531c744f57b91f6ccba03b4547
+        startNodeId: c3031faec647495dbe08ac3d1b37681d
+        endNodeId: 6c32868484954accb535384898d9ccbc
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: 1e25c2b3663a41118e69d53304c26337
+          type: 1
+          center: 2.5
+          width: 1.2
+          height: 1.2
+          sill: 0.9
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 0}
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 83bc2a1a9dc84433be84b837e9231fb5
+        startNodeId: fa68754efd9a4c1c8ef1e82880c4f7b0
+        endNodeId: a3076d3e70a04cfdb12bfb0b92c738f1
+        thickness: 0.2
+        heightOverride: -1
+        openings:
+        - id: b1ba8d80c44047a09e16ce312f504006
+          type: 0
+          center: 1.5
+          width: 0.9
+          height: 2.1
+          sill: 0
+          door:
+            kind: 0
+            hingeOnRight: 0
+            bothWays: 1
+            openAngle: 95
+            speed: 2
+            activation: 0
+            key: 101
+            playerTag: Player
+            locked: 0
+            leafPrefab: {fileID: 0}
+            onOpened:
+              m_PersistentCalls:
+                m_Calls: []
+            onClosed:
+              m_PersistentCalls:
+                m_Calls: []
+          windowPrefab: {fileID: 0}
+          materials:
+            jamb: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
+        materials:
+          left: {fileID: 2100000, guid: 7682d33ff69579548874c4b9496b5069, type: 2}
+          right: {fileID: 2100000, guid: 7682d33ff69579548874c4b9496b5069, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: ae66027a5e904b2c8c4c12f02d37a2fd
+        startNodeId: fa68754efd9a4c1c8ef1e82880c4f7b0
+        endNodeId: 89f05786306b4214b2674c42bfe2db04
+        thickness: 0.2
+        heightOverride: 1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 260524c4fb3b49089df78248698d34c0
+        startNodeId: 89f05786306b4214b2674c42bfe2db04
+        endNodeId: 8bfc0da6a52c4e65ae725264ccf708a9
+        thickness: 0.2
+        heightOverride: 1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: e49c0a987b6840219c1a248adab46f53
+        startNodeId: a3076d3e70a04cfdb12bfb0b92c738f1
+        endNodeId: e99be940da6143ba97aac90164cf4b41
+        thickness: 0.2
+        heightOverride: -1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      - id: 8e40e2fc83984eb8896200055752b55b
+        startNodeId: 8bfc0da6a52c4e65ae725264ccf708a9
+        endNodeId: a3076d3e70a04cfdb12bfb0b92c738f1
+        thickness: 0.2
+        heightOverride: 1
+        openings: []
+        materials:
+          left: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          right: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
+          caps: {fileID: 0}
+          top: {fileID: 0}
+      regionPaints:
+      - seed: {x: 5.625, y: 3}
+        floor: {fileID: 2100000, guid: 24ee1e70c0c4440489d322be244659dd, type: 2}
+        ceiling: {fileID: 0}
+        edge: {fileID: 0}
+      - seed: {x: 7.5, y: -1}
+        floor: {fileID: 2100000, guid: 24ee1e70c0c4440489d322be244659dd, type: 2}
+        ceiling: {fileID: 0}
+        edge: {fileID: 0}
+    stairs:
+    - id: a9b5b07d12c847ee9294d13079623447
+      fromFloorId: fb45b1326eed4c47b27af56fa9923a25
+      toFloorId: 155d026ab0104123ad4bd6cbe82cf192
+      route:
+      - position: {x: 1, y: 1.8}
+        kind: 0
+      - position: {x: 1, y: 6.6}
+        kind: 0
+      - position: {x: 3.6, y: 6.6}
+        kind: 0
+      width: 1.2
+      riserTarget: 0.18
+      tread: 0.28
+      railLeft: 1
+      railRight: 1
+      collisionRamp: 1
+      headroom: 2.25
+      holeMargin: 0
+      materials:
+        tread: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
+        riser: {fileID: 0}
+        side: {fileID: 0}
+        landing: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
+        rail: {fileID: 0}
+  activeFloor: 0
+  library: {fileID: 11400000, guid: fe0df1c81e85d714ba16918901713fc2, type: 2}
+  convertedFloors: []
+  baked: 0
+  bakedFolder: 
+--- !u!4 &833894922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833894919}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &842194654
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 842194656}
+  - component: {fileID: 842194655}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -136,13 +713,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!108 &495634181
+--- !u!108 &842194655
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 495634180}
+  m_GameObject: {fileID: 842194654}
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
@@ -201,13 +778,13 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!4 &495634182
+--- !u!4 &842194656
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 495634180}
+  m_GameObject: {fileID: 842194654}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821794, y: -0.23456973, z: 0.10938166, w: 0.8754261}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -216,7 +793,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &660442016
+--- !u!1 &1267214461
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -224,10 +801,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 660442020}
-  - component: {fileID: 660442019}
-  - component: {fileID: 660442018}
-  - component: {fileID: 660442017}
+  - component: {fileID: 1267214465}
+  - component: {fileID: 1267214464}
+  - component: {fileID: 1267214463}
+  - component: {fileID: 1267214462}
   m_Layer: 0
   m_Name: Terreno
   m_TagString: Untagged
@@ -235,13 +812,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!23 &660442017
+--- !u!23 &1267214462
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660442016}
+  m_GameObject: {fileID: 1267214461}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -280,13 +857,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &660442018
+--- !u!64 &1267214463
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660442016}
+  m_GameObject: {fileID: 1267214461}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -302,21 +879,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!33 &660442019
+--- !u!33 &1267214464
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660442016}
+  m_GameObject: {fileID: 1267214461}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &660442020
+--- !u!4 &1267214465
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660442016}
+  m_GameObject: {fileID: 1267214461}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5, y: -0.02, z: 4}
@@ -325,7 +902,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &700605946
+--- !u!1 &1888354561
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -333,646 +910,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 700605949}
-  - component: {fileID: 700605948}
-  - component: {fileID: 700605947}
-  m_Layer: 0
-  m_Name: Player
-  m_TagString: Player
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &700605947
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700605946}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e795e969dec2c24ebf5296c1b66ed0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cameraPivot: {fileID: 1561192132}
-  speed: 4
-  lookSensitivity: 2
-  jumpHeight: 1
-  gravity: -9.81
---- !u!143 &700605948
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700605946}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!4 &700605949
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700605946}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 1.1, z: -3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1561192132}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1406819248
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1406819251}
-  - component: {fileID: 1406819250}
-  - component: {fileID: 1406819249}
-  m_Layer: 0
-  m_Name: Edificio de ejemplo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1406819249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1406819248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b31647680290744dbe3d03a22f11ace, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  defaultMaterial: {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  glassMaterial: {fileID: 0}
---- !u!114 &1406819250
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1406819248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57513faacee5b9c489bdd1ca5a5a555f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  data:
-    floors:
-    - id: 03de97990be143539dbfa501938d9ee2
-      name: Planta 0
-      elevation: 0
-      height: 3
-      slabThickness: 0.2
-      nodes:
-      - id: c76bf3b105a14fa39b396dc6b9bfc5a2
-        position: {x: 0, y: 0}
-        linkedBelowId: 
-      - id: 74922c43d6454bc9952c9416dc9c1d71
-        position: {x: 10, y: 0}
-        linkedBelowId: 
-      - id: 25853d18467942bb85886631e11fcd92
-        position: {x: 10, y: 8}
-        linkedBelowId: 
-      - id: a5d7dbb1eccf4bb58db8d7c649f5e2f1
-        position: {x: 0, y: 8}
-        linkedBelowId: 
-      - id: 472accd2c11b40589bba1552b2bc7757
-        position: {x: 5, y: 0}
-        linkedBelowId: 
-      - id: 414d560704b049c092e0ff1d4a9c6a0c
-        position: {x: 5, y: 8}
-        linkedBelowId: 
-      segments:
-      - id: 3b73393812614860927f0e770430c919
-        startNodeId: c76bf3b105a14fa39b396dc6b9bfc5a2
-        endNodeId: 472accd2c11b40589bba1552b2bc7757
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 09a9b866f9084ebdb019051e3d837482
-          type: 0
-          center: 2.5
-          width: 0.9
-          height: 2.1
-          sill: 0
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 245a1ec895cd40978088234d681b8814
-        startNodeId: 74922c43d6454bc9952c9416dc9c1d71
-        endNodeId: 25853d18467942bb85886631e11fcd92
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: afe46370789640358899d7e642dd850c
-        startNodeId: 25853d18467942bb85886631e11fcd92
-        endNodeId: 414d560704b049c092e0ff1d4a9c6a0c
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 8383eb1afde643cb83fadc52527467b3
-          type: 1
-          center: 2.5
-          width: 1.2
-          height: 1.2
-          sill: 0.9
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: b080b8aafd954a92a84156e50f7f0ed9
-        startNodeId: a5d7dbb1eccf4bb58db8d7c649f5e2f1
-        endNodeId: c76bf3b105a14fa39b396dc6b9bfc5a2
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 13fd9ab9ef7d4c90bd2f47e9fb693e9d
-        startNodeId: 472accd2c11b40589bba1552b2bc7757
-        endNodeId: 74922c43d6454bc9952c9416dc9c1d71
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: bec96f4cba2e40d89e706613e99175d7
-        startNodeId: 414d560704b049c092e0ff1d4a9c6a0c
-        endNodeId: a5d7dbb1eccf4bb58db8d7c649f5e2f1
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 1dba3e39f3df424a9173139bbed33521
-          type: 1
-          center: 2.5
-          width: 1.2
-          height: 1.2
-          sill: 0.9
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 4795d462b26f42289d639c6a78b93a99
-        startNodeId: 472accd2c11b40589bba1552b2bc7757
-        endNodeId: 414d560704b049c092e0ff1d4a9c6a0c
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 2e4ce7f4033943dca20883e93dc82229
-          type: 0
-          center: 6
-          width: 0.9
-          height: 2.1
-          sill: 0
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      regionPaints: []
-    - id: 3e047cafcda145fc9d4a820d6d88d152
-      name: Planta 1
-      elevation: 3
-      height: 3
-      slabThickness: 0.2
-      nodes:
-      - id: b80dba3e63ec47c996ac5c0f7ebe9ec5
-        position: {x: 0, y: 0}
-        linkedBelowId: c76bf3b105a14fa39b396dc6b9bfc5a2
-      - id: b661e4fe55ff4603be971bbb07aa2921
-        position: {x: 5, y: 0}
-        linkedBelowId: 472accd2c11b40589bba1552b2bc7757
-      - id: 7752e499dc73447ea97cfc6acaaefff6
-        position: {x: 10, y: 0}
-        linkedBelowId: 74922c43d6454bc9952c9416dc9c1d71
-      - id: 7a23d2cf8a224a95a7fb2fb46f9db778
-        position: {x: 10, y: 8}
-        linkedBelowId: 25853d18467942bb85886631e11fcd92
-      - id: 3cf6e8afafd34208aae77487cbb0f1f6
-        position: {x: 5, y: 8}
-        linkedBelowId: 414d560704b049c092e0ff1d4a9c6a0c
-      - id: c5d5b2d8aa6e4763a98159a06a266a38
-        position: {x: 0, y: 8}
-        linkedBelowId: a5d7dbb1eccf4bb58db8d7c649f5e2f1
-      - id: e3643e598c1247809e76f5fddc3a54ea
-        position: {x: 6, y: 0}
-        linkedBelowId: 
-      - id: bf8ed1ef67fc4313bdf876f1773d080c
-        position: {x: 6, y: -2}
-        linkedBelowId: 
-      - id: 965083d1baf54a75ba478cf5058e9409
-        position: {x: 9, y: -2}
-        linkedBelowId: 
-      - id: 5547af655f6d48eb8add4f0e8bc4f93d
-        position: {x: 9, y: 0}
-        linkedBelowId: 
-      segments:
-      - id: 6316c998c9134bcb9d3aa5f54f968cad
-        startNodeId: b80dba3e63ec47c996ac5c0f7ebe9ec5
-        endNodeId: b661e4fe55ff4603be971bbb07aa2921
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: baf882d8f5344f6e95ffd4b7d91f2bfd
-          type: 1
-          center: 3
-          width: 1.2
-          height: 1.2
-          sill: 0.9
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 618bb7f528a244a28631c012a00fdf14
-        startNodeId: 7752e499dc73447ea97cfc6acaaefff6
-        endNodeId: 7a23d2cf8a224a95a7fb2fb46f9db778
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 127dc785b72f414bb196b8a178326a8b
-        startNodeId: 7a23d2cf8a224a95a7fb2fb46f9db778
-        endNodeId: 3cf6e8afafd34208aae77487cbb0f1f6
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 98ee6597e9d04aadbaeb6b3a10b17f86
-          type: 1
-          center: 2.5
-          width: 1.2
-          height: 1.2
-          sill: 0.9
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: f8d4edb3da2d479ab7413c5b70c6e7d6
-        startNodeId: c5d5b2d8aa6e4763a98159a06a266a38
-        endNodeId: b80dba3e63ec47c996ac5c0f7ebe9ec5
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 5f3f54cfcb3b4f5ab9e3258b206bbc9f
-        startNodeId: b661e4fe55ff4603be971bbb07aa2921
-        endNodeId: e3643e598c1247809e76f5fddc3a54ea
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: ab9e71f1cfc8495e81296f9d710dec39
-        startNodeId: 3cf6e8afafd34208aae77487cbb0f1f6
-        endNodeId: c5d5b2d8aa6e4763a98159a06a266a38
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 64dc6d6a08324396bbdc44430d959491
-          type: 1
-          center: 2.5
-          width: 1.2
-          height: 1.2
-          sill: 0.9
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 226d18c74fd845f0aa78b6953e87919c
-        startNodeId: e3643e598c1247809e76f5fddc3a54ea
-        endNodeId: 5547af655f6d48eb8add4f0e8bc4f93d
-        thickness: 0.2
-        heightOverride: -1
-        openings:
-        - id: 9350b21640964911ad3fb8c43427b2f9
-          type: 0
-          center: 1.5
-          width: 0.9
-          height: 2.1
-          sill: 0
-          door:
-            kind: 0
-            hingeOnRight: 0
-            bothWays: 1
-            openAngle: 95
-            speed: 2
-            activation: 0
-            key: 101
-            playerTag: Player
-            locked: 0
-            leafPrefab: {fileID: 0}
-            onOpened:
-              m_PersistentCalls:
-                m_Calls: []
-            onClosed:
-              m_PersistentCalls:
-                m_Calls: []
-          windowPrefab: {fileID: 0}
-          materials:
-            jamb: {fileID: 0}
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: d533ac642da44cf697e081c5434fb840
-        startNodeId: e3643e598c1247809e76f5fddc3a54ea
-        endNodeId: bf8ed1ef67fc4313bdf876f1773d080c
-        thickness: 0.2
-        heightOverride: 1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: d8515b376b2640739578800e24338e33
-        startNodeId: bf8ed1ef67fc4313bdf876f1773d080c
-        endNodeId: 965083d1baf54a75ba478cf5058e9409
-        thickness: 0.2
-        heightOverride: 1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: f602df7b383d465389acb22a7a691b20
-        startNodeId: 5547af655f6d48eb8add4f0e8bc4f93d
-        endNodeId: 7752e499dc73447ea97cfc6acaaefff6
-        thickness: 0.2
-        heightOverride: -1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      - id: 86681a0f73134ae6aece7aa660220a00
-        startNodeId: 965083d1baf54a75ba478cf5058e9409
-        endNodeId: 5547af655f6d48eb8add4f0e8bc4f93d
-        thickness: 0.2
-        heightOverride: 1
-        openings: []
-        materials:
-          left: {fileID: 0}
-          right: {fileID: 0}
-          caps: {fileID: 0}
-          top: {fileID: 0}
-      regionPaints: []
-    stairs:
-    - id: 09ae5a5dc7ce4655b219163483ea575e
-      fromFloorId: 03de97990be143539dbfa501938d9ee2
-      toFloorId: 3e047cafcda145fc9d4a820d6d88d152
-      route:
-      - position: {x: 1, y: 1.8}
-        kind: 0
-      - position: {x: 1, y: 6.6}
-        kind: 0
-      - position: {x: 3.6, y: 6.6}
-        kind: 0
-      width: 1.2
-      riserTarget: 0.18
-      tread: 0.28
-      railLeft: 1
-      railRight: 1
-      collisionRamp: 1
-      headroom: 2.25
-      holeMargin: 0
-      materials:
-        tread: {fileID: 0}
-        riser: {fileID: 0}
-        side: {fileID: 0}
-        landing: {fileID: 0}
-        rail: {fileID: 0}
-  activeFloor: 0
-  library: {fileID: 11400000, guid: fe0df1c81e85d714ba16918901713fc2, type: 2}
-  convertedFloors: []
-  baked: 0
-  bakedFolder: 
---- !u!4 &1406819251
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1406819248}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1561192131
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1561192132}
-  - component: {fileID: 1561192134}
-  - component: {fileID: 1561192133}
+  - component: {fileID: 1888354562}
+  - component: {fileID: 1888354564}
+  - component: {fileID: 1888354563}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -980,36 +920,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1561192132
+--- !u!4 &1888354562
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561192131}
+  m_GameObject: {fileID: 1888354561}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 700605949}
+  m_Father: {fileID: 2132855921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &1561192133
+--- !u!81 &1888354563
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561192131}
+  m_GameObject: {fileID: 1888354561}
   m_Enabled: 1
---- !u!20 &1561192134
+--- !u!20 &1888354564
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561192131}
+  m_GameObject: {fileID: 1888354561}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
@@ -1054,11 +994,87 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!1 &2132855918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2132855921}
+  - component: {fileID: 2132855920}
+  - component: {fileID: 2132855919}
+  m_Layer: 0
+  m_Name: Player
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2132855919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132855918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e795e969dec2c24ebf5296c1b66ed0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraPivot: {fileID: 1888354562}
+  speed: 4
+  lookSensitivity: 2
+  jumpHeight: 1
+  gravity: -9.81
+--- !u!143 &2132855920
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132855918}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &2132855921
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132855918}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.5, y: 1.1, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1888354562}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 495634182}
-  - {fileID: 660442020}
-  - {fileID: 1406819251}
-  - {fileID: 700605949}
+  - {fileID: 842194656}
+  - {fileID: 1267214465}
+  - {fileID: 833894922}
+  - {fileID: 2132855921}

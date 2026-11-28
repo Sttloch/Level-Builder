@@ -370,7 +370,11 @@ namespace LevelBuilder
             mc.sharedMesh = mesh;
         }
 
-        Material BaseMaterial => defaultMaterial != null ? defaultMaterial : DefaultMaterial();
+        // A serialized Built-in "Default-Material" renders pink under a scriptable pipeline: use the pipeline's one.
+        Material BaseMaterial =>
+            defaultMaterial == null || (defaultMaterial.name == BuiltinDefaultName && GraphicsSettings.currentRenderPipeline != null)
+                ? DefaultMaterial() : defaultMaterial;
+        const string BuiltinDefaultName = "Default-Material";
 
         // Stored material of the face, or the default (missing/destroyed references count as unassigned).
         Material MaterialOf(FloorData f, string key, List<Region> regions)
