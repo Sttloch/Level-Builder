@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PKG="$ROOT/Packages/com.levelbuilder.core"
 JSON="$PKG/package.json"
 
-VERSION="$(grep -m1 '"version"' "$JSON" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*//')"
+VERSION="$(sed -nE 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$JSON" | head -1)"
 [ -n "$VERSION" ] || { echo "No se pudo leer la versión de $JSON" >&2; exit 1; }
 
 mkdir -p "$ROOT/dist"
