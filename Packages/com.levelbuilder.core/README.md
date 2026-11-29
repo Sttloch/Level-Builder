@@ -130,6 +130,11 @@ Sin ProBuilder todo lo demás funciona igual.
 - Con plantas de 2.7 m hay que activar la rampa de colisión para subir con el `CharacterController` por defecto.
 - La adaptación de los materiales de la biblioteca y del ejemplo a URP/HDRP no está probada en CI; usa el menú de adaptación y revisa el resultado.
 - Los mapas de rugosidad no equivalen a suavidad (ver Materiales).
+- Las plantas convertidas a ProBuilder no se ocultan con la visibilidad por planta, ya no siguen los cambios posteriores de los datos, y "− Planta" no borra su objeto convertido.
+- Deshacer un horneado o volver a hornear deja assets de malla huérfanos o duplicados en la carpeta de horneado.
+- Un edificio horneado duplicado comparte los assets con el original: "Deshornear" borrando assets en uno rompe el otro.
+- Convertir u hornear no copia los scripts propios de los prefabs de hoja de puerta/ventana.
+- Si tu proyecto no tiene Input System, Unity puede avisar de la referencia que falta en el ensamblado de la muestra; es inofensivo.
 
 ## Compatibilidad
 

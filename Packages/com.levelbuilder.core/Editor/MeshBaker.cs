@@ -102,7 +102,7 @@ namespace LevelBuilder.Editor
             if (b == null) return;
             if (EditorUtility.DisplayDialog("Hornear edificio",
                     "Las mallas se guardarán como assets en " + DefaultFolder(b) +
-                    " y el edificio dejará de generarse desde los datos: no se podrá editar hasta deshornearlo. Se puede deshacer. ¿Continuar?",
+                    " y el edificio dejará de generarse desde los datos: no se podrá editar hasta deshornearlo. Se puede deshacer (los assets creados quedan en disco). ¿Continuar?",
                     "Hornear", "Cancelar"))
                 Bake(b);
         }

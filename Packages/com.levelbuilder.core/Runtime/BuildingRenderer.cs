@@ -383,7 +383,7 @@ namespace LevelBuilder
             if (!ReferenceEquals(builtinCheckedFor, m))
             {
                 builtinCheckedFor = m;
-                builtinCheckedResult = m.name == BuiltinDefaultName;
+                builtinCheckedResult = m.name == BuiltinDefaultName && m.shader != null && m.shader.name == "Standard";
             }
             return builtinCheckedResult;
         }
