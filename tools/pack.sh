@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
+# Requiere GNU tar (--transform).
 # Crea dist/com.levelbuilder.core-<version>.tgz (formato npm: prefijo package/), sin Tests/.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PKG="$ROOT/Packages/com.levelbuilder.core"
 JSON="$PKG/package.json"
 
-if command -v node >/dev/null 2>&1; then
-  VERSION="$(node -p "require(process.argv[1]).version" "$JSON")"
-else
-  VERSION="$(grep -m1 '"version"' "$JSON" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')"
-fi
+VERSION="$(grep -m1 '"version"' "$JSON" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*//')"
 [ -n "$VERSION" ] || { echo "No se pudo leer la versión de $JSON" >&2; exit 1; }
 
 mkdir -p "$ROOT/dist"

@@ -66,7 +66,7 @@ namespace LevelBuilder.Editor
             var to = NamesFor(target);
             var shader = Shader.Find(to.shader);
             if (shader == null) return 0;
-            int n = 0;
+            int n = 0, skipped = 0;
             var seen = new HashSet<Material>();
             foreach (var e in lib.entries)
             {
@@ -74,7 +74,7 @@ namespace LevelBuilder.Editor
                 if (m == null || m.shader == null || !seen.Add(m)) continue;
                 var fam = FamilyOf(m.shader.name);
                 if (fam == null || fam.Value == target) continue;
-                if (IsReadOnlyPackageAsset(AssetDatabase.GetAssetPath(m))) continue;
+                if (IsReadOnlyPackageAsset(AssetDatabase.GetAssetPath(m))) { skipped++; continue; }
                 var from = NamesFor(fam.Value);
                 Color? color = m.HasProperty(from.color) ? m.GetColor(from.color) : (Color?)null;
                 Texture tex = m.HasProperty(from.mainTex) ? m.GetTexture(from.mainTex) : null;
@@ -100,6 +100,8 @@ namespace LevelBuilder.Editor
                 EditorUtility.SetDirty(m);
                 n++;
             }
+            if (skipped > 0)
+                Debug.LogWarning($"Level Builder: {skipped} material(es) de un paquete de solo lectura no se adaptaron; copia la biblioteca a Assets/.");
             return n;
         }
 

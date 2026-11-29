@@ -2,7 +2,7 @@
 
 Constructor paramétrico de edificios y niveles para el editor de Unity. Dibujas paredes sobre una rejilla, añades plantas, puertas, ventanas y escaleras, pintas materiales por cara y, cuando quieras, horneas el resultado a mallas normales o lo conviertes a ProBuilder.
 
-- Unity 2022.3 o superior (probado también en Unity 6).
+- Unity 2022.3 o superior (probado en Unity 6000.0; compila en 6.4+/6000.6; el mínimo 2022.3 no se ha ejecutado).
 - Render pipelines: Built-in, URP y HDRP (sin dependencias de sus paquetes).
 - Sin dependencias obligatorias. ProBuilder e Input System son opcionales.
 - Interfaz en español.
@@ -135,7 +135,7 @@ Sin ProBuilder todo lo demás funciona igual.
 
 | | |
 | --- | --- |
-| Unity | 2022.3 o superior; compila también en Unity 6.4+. |
+| Unity | Mínimo 2022.3 (no ejecutado); probado en 6000.0; compila en 6.4+/6000.6. |
 | Pipelines | Built-in, URP, HDRP (shaders buscados por nombre). |
 | Input System | Opcional; se detecta solo. |
 | ProBuilder | Opcional; habilita la conversión. |
