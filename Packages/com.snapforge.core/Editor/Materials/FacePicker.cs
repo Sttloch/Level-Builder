@@ -49,6 +49,9 @@ namespace SnapForge.Editor
                     var o = tr.InverseTransformPoint(worldRay.origin);
                     var d = tr.InverseTransformVector(worldRay.direction); // not normalized: o + d*t is the same point for any scale
                     if (!BoundsHit(mesh.bounds, o, d)) continue;
+                    // A mirroring transform flips the winding, and so the geometric normal's sign.
+                    var ls = tr.lossyScale;
+                    float flip = ls.x * ls.y * ls.z < 0f ? -1f : 1f;
                     var cm = Get(mesh);
                     var verts = cm.verts;
                     for (int sm = 0; sm < cm.tris.Length; sm++)
@@ -56,7 +59,10 @@ namespace SnapForge.Editor
                         var tris = cm.tris[sm];
                         for (int t = 0; t + 2 < tris.Length; t += 3)
                         {
-                            if (!RayTriangle(o, d, verts[tris[t]], verts[tris[t + 1]], verts[tris[t + 2]], out float lt)) continue;
+                            var v0 = verts[tris[t]]; var v1 = verts[tris[t + 1]]; var v2 = verts[tris[t + 2]];
+                            // Back faces (culled, invisible) cannot be picked.
+                            if (flip * Vector3.Dot(Vector3.Cross(v1 - v0, v2 - v0), d) >= 0f) continue;
+                            if (!RayTriangle(o, d, v0, v1, v2, out float lt)) continue;
                             var wp = tr.TransformPoint(o + d * lt);
                             float dist = (wp - worldRay.origin).magnitude; // world distance, comparable across objects
                             if (dist >= best) continue;

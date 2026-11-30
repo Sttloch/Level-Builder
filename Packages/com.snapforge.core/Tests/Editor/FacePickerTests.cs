@@ -89,6 +89,19 @@ public class FacePickerTests
         Assert.Less(hitLow.y, hitAll.y - 1f);
     }
 
+    [Test] public void Pick_IgnoresBackFaces_CeilingBelowSeenFromAbove()
+    {
+        var f0 = Room(b.data.AddFloor(), 0, 4);
+        Room(b.data.AddFloor(), 0, 4);
+        r.Regenerate();
+        foreach (var mr in go.transform.Find("Floor 1").GetComponentsInChildren<MeshRenderer>(true)) mr.enabled = false;
+        // From above floor 0's ceiling, looking down: the ceiling faces down (away), so floor 0's floor is picked.
+        Assert.IsTrue(FacePicker.Pick(b, new Ray(new Vector3(2, 30, 2), Vector3.down), out var key, out var floor, out var hit));
+        Assert.AreSame(f0, floor);
+        StringAssert.EndsWith("/floor", key);
+        Assert.Less(hit.y, 0.5f);
+    }
+
     [Test] public void Pick_InactiveFloorRoot_IsIgnored()
     {
         var f0 = Room(b.data.AddFloor(), 0, 4);

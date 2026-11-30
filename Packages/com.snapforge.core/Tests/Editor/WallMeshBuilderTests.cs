@@ -404,4 +404,53 @@ public class WallMeshBuilderTests
         Assert.That((free.left - new Vector2(0f, 0.1f)).magnitude, Is.LessThan(1e-4f));
         Assert.That((free.right - new Vector2(0f, -0.1f)).magnitude, Is.LessThan(1e-4f));
     }
+
+    static int TopTrisAt(MeshData md, string key, float y)
+    {
+        var g = Group(md, key);
+        if (g == null) return 0;
+        int n = 0;
+        for (int i = 0; i < g.triangles.Count; i += 3)
+            if (Mathf.Abs(md.vertices[g.triangles[i]].y - y) < 1e-3f && md.normals[g.triangles[i]].y > 0.5f) n++;
+        return n;
+    }
+
+    static FloorData BoxWithDivider(BuildingData b, out WallSegment divider)
+    {
+        var f = b.AddFloor();
+        b.AddSegment(f, new Vector2(0, 0), new Vector2(8, 0));
+        b.AddSegment(f, new Vector2(8, 0), new Vector2(8, 4));
+        b.AddSegment(f, new Vector2(8, 4), new Vector2(0, 4));
+        b.AddSegment(f, new Vector2(0, 4), new Vector2(0, 0));
+        divider = b.AddSegment(f, new Vector2(4, 0), new Vector2(4, 4))[0];
+        return f;
+    }
+
+    [Test] public void TwoFloors_InteriorWallTopUnderUpperFloor_IsOmitted()
+    {
+        var b = new BuildingData();
+        var f0 = BoxWithDivider(b, out var div);
+        var f1 = b.AddFloor();
+        b.AddSegment(f1, new Vector2(0, 0), new Vector2(8, 0));
+        b.AddSegment(f1, new Vector2(8, 0), new Vector2(8, 4));
+        b.AddSegment(f1, new Vector2(8, 4), new Vector2(0, 4));
+        b.AddSegment(f1, new Vector2(0, 4), new Vector2(0, 0));
+        float y = f1.elevation;
+        var md = WallMeshBuilder.Build(f0, f0.elevation, f1);
+        Assert.AreEqual(0, TopTrisAt(md, div.id + "/top", y));
+        foreach (var g in md.groups)
+            if (g.key.StartsWith("node:") && g.key.EndsWith("/top")) Assert.AreEqual(0, TopTrisAt(md, g.key, y), g.key);
+        // Without the upper floor the tops are there.
+        var single = WallMeshBuilder.Build(f0, f0.elevation);
+        Assert.Greater(TopTrisAt(single, div.id + "/top", y), 0);
+    }
+
+    [Test] public void SingleFloor_TopsStillPresent()
+    {
+        var b = new BuildingData();
+        var f0 = BoxWithDivider(b, out var div);
+        var md = WallMeshBuilder.Build(f0, f0.elevation, null);
+        Assert.Greater(TopTrisAt(md, div.id + "/top", f0.elevation + f0.height), 0);
+        foreach (var s in f0.segments) Assert.Greater(TopTrisAt(md, s.id + "/top", f0.height), 0, s.id);
+    }
 }

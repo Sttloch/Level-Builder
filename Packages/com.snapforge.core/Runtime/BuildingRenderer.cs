@@ -290,7 +290,7 @@ namespace SnapForge
             var regions = PlanarFaces.Compute(f).regions;
             var below = i > 0 && B.data.floors[i - 1] != null ? PlanarFaces.Compute(B.data.floors[i - 1]).regions : null;
             System.Func<string, Material> mat = key => MaterialOf(f, key, regions);
-            AddPart(root.transform, "Walls", WallMeshBuilder.Build(f, f.elevation), mat);
+            AddPart(root.transform, "Walls", WallMeshBuilder.Build(f, f.elevation, top ? null : B.data.floors[i + 1]), mat);
             AddPart(root.transform, "Floor", SlabMeshBuilder.BuildFloor(f, regions, StairHoles(f.id, false), below), mat);
             AddPart(root.transform, "Ceiling", SlabMeshBuilder.BuildCeiling(f, regions, top, StairHoles(f.id, true)), mat);
             BuildOpenings(root.transform, f);

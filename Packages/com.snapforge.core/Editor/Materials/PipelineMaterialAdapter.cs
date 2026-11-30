@@ -112,8 +112,9 @@ namespace SnapForge.Editor
             var sel = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponentInParent<Building>() : null;
             if (sel != null && sel.library != null) libs.Add(sel.library);
             else
-                foreach (var b in Object.FindObjectsByType<Building>(FindObjectsSortMode.None))
-                    if (b.library != null) libs.Add(b.library);
+                foreach (var b in Resources.FindObjectsOfTypeAll<Building>())
+                    if (b != null && b.gameObject.scene.IsValid() && !EditorUtility.IsPersistent(b) && b.library != null)
+                        libs.Add(b.library);
             int n = 0;
             foreach (var l in libs) n += Adapt(l);
             AssetDatabase.SaveAssets();

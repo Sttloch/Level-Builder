@@ -37,10 +37,19 @@ namespace SnapForge.Geometry
 
         public static Vector3 ToWorld(Vector2 p, float y) => new Vector3(p.x, y, p.y);
 
-        public static MeshData Build(FloorData f, float baseY)
+        public static MeshData Build(FloorData f, float baseY) => Build(f, baseY, null);
+
+        /// <summary>
+        /// As <see cref="Build(FloorData, float)"/>; when <paramref name="above"/> is given, full-height tops
+        /// ("{seg}/top", "node:{id}/top") lying at the upper floor's elevation are omitted where they are covered
+        /// from above (centroid inside a region of the upper floor or inside the footprint of one of its walls),
+        /// avoiding z-fighting with the upper floor's slab.
+        /// </summary>
+        public static MeshData Build(FloorData f, float baseY, FloorData above)
         {
             var md = new MeshData();
-            var info = SolveJoins(md, f, baseY);
+            var cover = above != null ? new Cover(above) : null;
+            var info = SolveJoins(md, f, baseY, cover);
             var layout = OpeningLayout.Compute(f);
             List<Region> regions = null; // floor regions, only needed for thresholds
             foreach (var s in f.segments)
@@ -50,7 +59,7 @@ namespace SnapForge.Geometry
                     foreach (var r in rects)
                         if (r.valid) cuts.Add(r);
                 if (regions == null && cuts.Exists(r => r.v0 <= SameEps)) regions = PlanarFaces.Compute(f).regions;
-                BuildSegment(md, f, s, info, baseY, cuts, regions);
+                BuildSegment(md, f, s, info, baseY, cuts, regions, cover);
             }
             return md;
         }
@@ -62,7 +71,7 @@ namespace SnapForge.Geometry
         /// </summary>
         public static Dictionary<string, (float start, float end)> ComputeCuts(FloorData f)
         {
-            var info = SolveJoins(new MeshData(), f, 0f);
+            var info = SolveJoins(new MeshData(), f, 0f, null);
             var cuts = new Dictionary<string, (float start, float end)>();
             foreach (var s in f.segments)
                 if (info.TryGetValue((s.id, true), out var si) && info.TryGetValue((s.id, false), out var ei))
@@ -71,18 +80,18 @@ namespace SnapForge.Geometry
         }
 
         /// <summary>Solves every node's joint, emitting node geometry into md and returning the per-end info.</summary>
-        static Dictionary<(string, bool), EndInfo> SolveJoins(MeshData md, FloorData f, float baseY)
+        static Dictionary<(string, bool), EndInfo> SolveJoins(MeshData md, FloorData f, float baseY, Cover cover)
         {
             var byNode = WallJoins.CollectEnds(f, out var nodePos);
             var info = new Dictionary<(string, bool), EndInfo>();
-            foreach (var kv in byNode) BuildNode(md, f, kv.Key, nodePos[kv.Key], kv.Value, baseY, info);
+            foreach (var kv in byNode) BuildNode(md, f, kv.Key, nodePos[kv.Key], kv.Value, baseY, info, cover);
             return info;
         }
 
         // ---------- nodes ----------
 
         static void BuildNode(MeshData md, FloorData f, string nodeId, Vector2 p, List<JoinEnd> all, float baseY,
-            Dictionary<(string, bool), EndInfo> info)
+            Dictionary<(string, bool), EndInfo> info, Cover cover)
         {
             var ends = all.FindAll(e => e.seg.Height(f) > HeightEps);
             if (ends.Count == 0) return;
@@ -122,7 +131,9 @@ namespace SnapForge.Geometry
             {
                 var outer = RegionPolygon(p, bandEnds[k], info);
                 var inner = k + 1 < levels.Count ? RegionPolygon(p, bandEnds[k + 1], info) : null;
-                AddTop(md, "node:" + nodeId + "/top", StarRegion.Difference(p, outer, inner), baseY + levels[k]);
+                var tri = StarRegion.Difference(p, outer, inner);
+                if (cover != null && cover.Hides(tri, baseY + levels[k])) continue;
+                AddTop(md, "node:" + nodeId + "/top", tri, baseY + levels[k]);
             }
         }
 
@@ -179,7 +190,7 @@ namespace SnapForge.Geometry
         // ---------- segments ----------
 
         static void BuildSegment(MeshData md, FloorData f, WallSegment s, Dictionary<(string, bool), EndInfo> info, float baseY,
-            List<OpeningRect> openings, List<Region> regions)
+            List<OpeningRect> openings, List<Region> regions, Cover cover)
         {
             if (!info.TryGetValue((s.id, true), out var si) || !info.TryGetValue((s.id, false), out var ei)) return;
             var A = f.GetNode(s.startNodeId).position;
@@ -211,7 +222,9 @@ namespace SnapForge.Geometry
                 var q0 = A + d * u0 - n * half; var q1 = A + d * u1 - n * half;
                 var q2 = A + d * u1 + n * half; var q3 = A + d * u0 + n * half;
                 float top = si.bands[si.bands.Count - 1].hi;
-                AddTop(md, s.id + "/top", new List<Vector2> { q0, q1, q2, q0, q2, q3 }, baseY + top);
+                var quad = new List<Vector2> { q0, q1, q2, q0, q2, q3 };
+                if (cover == null || !cover.Hides(quad, baseY + top))
+                    AddTop(md, s.id + "/top", quad, baseY + top);
             }
         }
 
@@ -286,6 +299,47 @@ namespace SnapForge.Geometry
                 if (OnFloorRegion(mid + n * (sgn * half * 0.5f), regions)) continue;
                 var face = n * (sgn * half);
                 AddTop(md, id + "/threshold", Quad(p0, p1, p1 + face, p0 + face), baseY, Vector3.up);
+            }
+        }
+
+        /// <summary>What the floor above covers in plan: its regions and its wall footprints.</summary>
+        class Cover
+        {
+            readonly float elevation;
+            readonly List<Region> regions;
+            readonly List<(Vector2 a, Vector2 d, float len, float half)> walls = new List<(Vector2, Vector2, float, float)>();
+
+            public Cover(FloorData above)
+            {
+                elevation = above.elevation;
+                regions = PlanarFaces.Compute(above).regions;
+                foreach (var s in above.segments)
+                {
+                    var na = above.GetNode(s.startNodeId); var nb = above.GetNode(s.endNodeId);
+                    if (na == null || nb == null || s.IsWallLess(above)) continue;
+                    var d = nb.position - na.position;
+                    float len = d.magnitude;
+                    if (len < SameEps) continue;
+                    walls.Add((na.position, d / len, len, s.thickness * 0.5f));
+                }
+            }
+
+            /// <summary>True when a top at height y sits at the upper floor's elevation and its centroid is covered.</summary>
+            public bool Hides(List<Vector2> triPoints, float y)
+            {
+                if (triPoints.Count < 3 || Mathf.Abs(y - elevation) > WallSegment.HeightTol) return false;
+                var c = Vector2.zero;
+                foreach (var q in triPoints) c += q;
+                c /= triPoints.Count;
+                if (OnFloorRegion(c, regions)) return true;
+                foreach (var w in walls)
+                {
+                    var r = c - w.a;
+                    float u = Vector2.Dot(r, w.d);
+                    float v = Mathf.Abs(Vector2.Dot(r, WallJoins.LeftPerp(w.d)));
+                    if (u >= -w.half && u <= w.len + w.half && v <= w.half + SameEps) return true;
+                }
+                return false;
             }
         }
 
