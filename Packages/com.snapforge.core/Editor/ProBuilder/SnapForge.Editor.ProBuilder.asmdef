@@ -1,0 +1,14 @@
+{
+  "name": "SnapForge.Editor.ProBuilder",
+  "rootNamespace": "SnapForge.Editor",
+  "references": ["SnapForge.Runtime", "SnapForge.Editor", "Unity.ProBuilder", "Unity.ProBuilder.Editor"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": ["SNAPFORGE_PROBUILDER"],
+  "versionDefines": [{ "name": "com.unity.probuilder", "expression": "5.0.0", "define": "SNAPFORGE_PROBUILDER" }],
+  "noEngineReferences": false
+}

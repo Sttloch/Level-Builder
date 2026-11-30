@@ -34,9 +34,9 @@
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0",
     "com.unity.test-framework": "1.4.6",
-    "com.levelbuilder.core": "file:com.levelbuilder.core"
+    "com.snapforge.core": "file:com.snapforge.core"
   },
   "testables": [
-    "com.levelbuilder.core"
+    "com.snapforge.core"
   ]
 }

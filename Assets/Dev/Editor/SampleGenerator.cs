@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using LevelBuilder.Editor;
+using SnapForge.Editor;
 
 // Dev project only (not in the package): regenerates Samples~/EdificioDeEjemplo. The build happens in
 // Assets/__SampleBuild (the player script is copied there first so it compiles), then the folder is copied with its
@@ -17,10 +17,10 @@ namespace Dev
     public static class SampleGenerator
     {
         const string Temp = "Assets/__SampleBuild";
-        const string Target = "Packages/com.levelbuilder.core/Samples~/EdificioDeEjemplo";
-        const string PlayerType = "LevelBuilder.Samples.SamplePlayer, LevelBuilder.Samples";
+        const string Target = "Packages/com.snapforge.core/Samples~/EdificioDeEjemplo";
+        const string PlayerType = "SnapForge.Samples.SamplePlayer, SnapForge.Samples";
 
-        [MenuItem("Tools/Level Builder/Dev/Regenerar muestra")]
+        [MenuItem("Tools/Snap Forge/Dev/Regenerar muestra")]
         public static void Regenerate()
         {
             var playerType = Type.GetType(PlayerType);
@@ -32,7 +32,7 @@ namespace Dev
             }
 
             var lib = DefaultLibrary.CreateOrGet(Temp);
-            lib.saveFolder = "Assets/LevelBuilder/Materiales"; // the temp folder does not exist once imported
+            lib.saveFolder = "Assets/SnapForge/Materiales"; // the temp folder does not exist once imported
             lib.adaptToPipeline = true; // Standard materials switch to URP/HDRP Lit when the scene opens
             EditorUtility.SetDirty(lib);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

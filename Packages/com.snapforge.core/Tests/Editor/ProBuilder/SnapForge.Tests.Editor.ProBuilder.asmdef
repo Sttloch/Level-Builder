@@ -1,0 +1,14 @@
+{
+  "name": "SnapForge.Tests.Editor.ProBuilder",
+  "rootNamespace": "SnapForge.Tests",
+  "references": ["SnapForge.Runtime", "SnapForge.Editor", "SnapForge.Editor.ProBuilder", "Unity.ProBuilder", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS", "SNAPFORGE_PROBUILDER"],
+  "versionDefines": [{ "name": "com.unity.probuilder", "expression": "5.0.0", "define": "SNAPFORGE_PROBUILDER" }],
+  "noEngineReferences": false
+}

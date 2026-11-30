@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.levelbuilder.core": {
-      "version": "file:com.levelbuilder.core",
+    "com.snapforge.core": {
+      "version": "file:com.snapforge.core",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

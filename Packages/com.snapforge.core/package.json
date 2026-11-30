@@ -1,0 +1,18 @@
+{
+  "name": "com.snapforge.core",
+  "version": "1.0.0",
+  "displayName": "Snap Forge",
+  "unity": "2022.3",
+  "description": "Parametric level and building builder for the Unity editor: walls, floors, doors, windows, stairs, per-face materials, mesh baking and optional ProBuilder conversion.",
+  "documentationUrl": "https://github.com/Sttloch/Snap-Forge/blob/main/Packages/com.snapforge.core/README.md",
+  "changelogUrl": "https://github.com/Sttloch/Snap-Forge/blob/main/Packages/com.snapforge.core/CHANGELOG.md",
+  "keywords": ["level", "building", "walls", "stairs", "doors", "procedural", "prototyping", "probuilder"],
+  "author": { "name": "Snap Forge" },
+  "samples": [
+    {
+      "displayName": "Edificio de ejemplo",
+      "description": "Dos plantas con puertas, ventanas, escalera, balcón y materiales.",
+      "path": "Samples~/EdificioDeEjemplo"
+    }
+  ]
+}
