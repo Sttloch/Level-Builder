@@ -10,24 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66cc499298dbc0346ab12c6f3daad473, type: 3}
-  m_Name: Snap Forge Biblioteca
+  m_Name: Snap Forge Library
   m_EditorClassIdentifier: 
   entries:
-  - name: Gris claro
+  - name: Light Grey
     category: Greybox
     material: {fileID: 2100000, guid: 7682d33ff69579548874c4b9496b5069, type: 2}
     size: {x: 1, y: 1}
-  - name: Gris oscuro
+  - name: Dark Grey
     category: Greybox
     material: {fileID: 2100000, guid: 535fc6b97add5c946a5799b5ea52a9cd, type: 2}
     size: {x: 1, y: 1}
-  - name: Suelo
+  - name: Floor
     category: Greybox
     material: {fileID: 2100000, guid: 24ee1e70c0c4440489d322be244659dd, type: 2}
     size: {x: 1, y: 1}
-  - name: Acento
+  - name: Accent
     category: Greybox
     material: {fileID: 2100000, guid: e97ff8cbd54acca4eb90f976c2487f01, type: 2}
     size: {x: 1, y: 1}
-  saveFolder: Assets/SnapForge/Materiales
+  saveFolder: Assets/SnapForge/Materials
   adaptToPipeline: 1

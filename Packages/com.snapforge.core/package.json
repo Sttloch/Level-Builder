@@ -10,8 +10,8 @@
   "author": { "name": "Snap Forge" },
   "samples": [
     {
-      "displayName": "Edificio de ejemplo",
-      "description": "Dos plantas con puertas, ventanas, escalera, balcón y materiales.",
+      "displayName": "Sample Building",
+      "description": "Two floors with doors, windows, a stair, a balcony and materials.",
       "path": "Samples~/EdificioDeEjemplo"
     }
   ]

@@ -9,8 +9,9 @@ namespace SnapForge.Editor
     /// <summary>Creates the default greybox material library on a generated 1 m grid texture.</summary>
     public static class DefaultLibrary
     {
-        const string LibraryFile = "Snap Forge Biblioteca.asset";
-        const string GridFile = "Rejilla 1m.png";
+        const string LibraryFile = "Snap Forge Library.asset";
+        const string LegacyLibraryFile = "Snap Forge Biblioteca.asset"; // pre-English name: still recognized
+        const string GridFile = "Grid 1m.png";
 
         public static MaterialLibrary CreateOrGet(string folder = "Assets/SnapForge")
         {
@@ -18,9 +19,11 @@ namespace SnapForge.Editor
             var libPath = folder + "/" + LibraryFile;
             var existing = AssetDatabase.LoadAssetAtPath<MaterialLibrary>(libPath);
             if (existing != null) return existing;
+            existing = AssetDatabase.LoadAssetAtPath<MaterialLibrary>(folder + "/" + LegacyLibraryFile);
+            if (existing != null) return existing;
 
             TextureMaterialFactory.EnsureFolder(folder);
-            var matFolder = folder + "/Materiales";
+            var matFolder = folder + "/Materials";
             TextureMaterialFactory.EnsureFolder(matFolder);
 
             var grid = CreateGridTexture(folder + "/" + GridFile);
@@ -29,10 +32,10 @@ namespace SnapForge.Editor
             lib.saveFolder = matFolder;
             var defs = new (string name, Color tint)[]
             {
-                ("Gris claro", new Color(0.78f, 0.78f, 0.78f)),
-                ("Gris oscuro", new Color(0.35f, 0.35f, 0.38f)),
-                ("Suelo", new Color(0.55f, 0.48f, 0.40f)),
-                ("Acento", new Color(0.90f, 0.45f, 0.15f)),
+                ("Light Grey", new Color(0.78f, 0.78f, 0.78f)),
+                ("Dark Grey", new Color(0.35f, 0.35f, 0.38f)),
+                ("Floor", new Color(0.55f, 0.48f, 0.40f)),
+                ("Accent", new Color(0.90f, 0.45f, 0.15f)),
             };
             foreach (var d in defs)
             {

@@ -12,8 +12,8 @@ namespace SnapForge.Editor
         Vector2 scroll;
         float thumb = 72f;
 
-        [MenuItem("Window/Snap Forge/Paleta")]
-        public static void Open() => GetWindow<PaletteWindow>("Paleta");
+        [MenuItem("Window/Snap Forge/Palette")]
+        public static void Open() => GetWindow<PaletteWindow>("Palette");
 
         void OnEnable() { PaletteState.Changed += Repaint; Undo.undoRedoPerformed += OnUndoRedo; }
         void OnDisable() { PaletteState.Changed -= Repaint; Undo.undoRedoPerformed -= OnUndoRedo; }
@@ -39,7 +39,7 @@ namespace SnapForge.Editor
             var lib = (b != null && b.library != null) ? b.library : PaletteState.Library;
 
             EditorGUI.BeginChangeCheck();
-            var picked = (MaterialLibrary)EditorGUILayout.ObjectField("Biblioteca", lib, typeof(MaterialLibrary), false);
+            var picked = (MaterialLibrary)EditorGUILayout.ObjectField("Library", lib, typeof(MaterialLibrary), false);
             if (EditorGUI.EndChangeCheck())
             {
                 PaletteState.Library = picked;
@@ -51,9 +51,9 @@ namespace SnapForge.Editor
             if (lib != null) dropHint = false;
             if (lib == null)
             {
-                EditorGUILayout.HelpBox("No hay biblioteca de materiales.", MessageType.Info);
+                EditorGUILayout.HelpBox("No material library.", MessageType.Info);
                 if (dropHint)
-                    EditorGUILayout.HelpBox("Crea o elige una biblioteca para añadir materiales", MessageType.Warning);
+                    EditorGUILayout.HelpBox("Create or pick a library to add materials", MessageType.Warning);
                 var dropEv = Event.current;
                 if ((dropEv.type == EventType.DragUpdated || dropEv.type == EventType.DragPerform)
                     && DragAndDrop.objectReferences.Any(o => o is Material || o is Texture2D))
@@ -63,7 +63,7 @@ namespace SnapForge.Editor
                         dropHint = true;
                     dropEv.Use();
                 }
-                if (GUILayout.Button("Crear biblioteca por defecto"))
+                if (GUILayout.Button("Create Default Library"))
                 {
                     var created = DefaultLibrary.CreateOrGet();
                     PaletteState.Library = created;
@@ -73,17 +73,17 @@ namespace SnapForge.Editor
             }
 
             EditorGUI.BeginChangeCheck();
-            var folder = EditorGUILayout.TextField("Carpeta de guardado", lib.saveFolder);
+            var folder = EditorGUILayout.TextField("Save Folder", lib.saveFolder);
             if (EditorGUI.EndChangeCheck())
             {
-                Undo.RecordObject(lib, "Carpeta de guardado");
+                Undo.RecordObject(lib, "Save Folder");
                 lib.saveFolder = folder;
                 EditorUtility.SetDirty(lib);
             }
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                search = EditorGUILayout.TextField("Buscar", search);
+                search = EditorGUILayout.TextField("Search", search);
                 var cats = new[] { "(todas)" }.Concat(PaletteOps.Categories(lib)).ToArray();
                 int ci = System.Array.IndexOf(cats, category);
                 if (ci < 0) ci = 0;
@@ -92,7 +92,7 @@ namespace SnapForge.Editor
             }
 
             var active = PaletteState.Active;
-            EditorGUILayout.LabelField("Material activo: " + (active != null ? active.name : "ninguno"), EditorStyles.miniBoldLabel);
+            EditorGUILayout.LabelField("Active Material: " + (active != null ? active.name : "none"), EditorStyles.miniBoldLabel);
 
             var gridRect = DrawGrid(lib, active);
             HandleDrop(lib, gridRect);
@@ -100,7 +100,7 @@ namespace SnapForge.Editor
 
         static void AssignLibrary(Building b, MaterialLibrary lib)
         {
-            Undo.RecordObject(b, "Asignar biblioteca");
+            Undo.RecordObject(b, "Assign Library");
             b.library = lib;
             EditorUtility.SetDirty(b);
             b.MarkDirty();
@@ -155,18 +155,18 @@ namespace SnapForge.Editor
         void ShowContextMenu(MaterialLibrary lib, MaterialLibrary.Entry e)
         {
             var menu = new GenericMenu();
-            menu.AddItem(new GUIContent("Renombrar"), false, () =>
-                TextPrompt.Show("Renombrar", e.name, v => Edit(lib, "Renombrar material", false, () => e.name = v)));
-            menu.AddItem(new GUIContent("Categoría"), false, () =>
-                TextPrompt.Show("Categoría", e.category, v => Edit(lib, "Categoría de material", false, () => e.category = v)));
-            menu.AddItem(new GUIContent("Tamaño real"), false, () =>
-                TextPrompt.Show("Tamaño (m): ancho x alto", PaletteOps.FormatSize(e.size), v =>
+            menu.AddItem(new GUIContent("Rename"), false, () =>
+                TextPrompt.Show("Rename", e.name, v => Edit(lib, "Rename Material", false, () => e.name = v)));
+            menu.AddItem(new GUIContent("Category"), false, () =>
+                TextPrompt.Show("Category", e.category, v => Edit(lib, "Material Category", false, () => e.category = v)));
+            menu.AddItem(new GUIContent("Real Size"), false, () =>
+                TextPrompt.Show("Size (m): width x height", PaletteOps.FormatSize(e.size), v =>
                 {
                     if (!PaletteOps.TryParseSize(v, out var sz)) return;
-                    Edit(lib, "Tamaño real de material", true, () => e.size = sz);
+                    Edit(lib, "Material Real Size", true, () => e.size = sz);
                 }));
-            menu.AddItem(new GUIContent("Quitar de la biblioteca"), false, () =>
-                Edit(lib, "Quitar material", true, () => lib.entries.Remove(e)));
+            menu.AddItem(new GUIContent("Remove from Library"), false, () =>
+                Edit(lib, "Remove Material", true, () => lib.entries.Remove(e)));
             menu.ShowAsContext();
         }
 
@@ -190,7 +190,7 @@ namespace SnapForge.Editor
             if (ev.type == EventType.DragPerform)
             {
                 DragAndDrop.AcceptDrag();
-                Undo.RecordObject(lib, "Añadir materiales");
+                Undo.RecordObject(lib, "Add Materials");
                 var first = PaletteOps.AddDropped(lib, objs, out int created);
                 EditorUtility.SetDirty(lib);
                 AssetDatabase.SaveAssets();
@@ -223,8 +223,8 @@ namespace SnapForge.Editor
                 if (!focused) { EditorGUI.FocusTextInControl("f"); focused = true; }
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    if (GUILayout.Button("Cancelar")) Close();
-                    if (GUILayout.Button("Aceptar") || (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Return))
+                    if (GUILayout.Button("Cancel")) Close();
+                    if (GUILayout.Button("OK") || (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Return))
                     {
                         var cb = onOk; var v = value;
                         Close();

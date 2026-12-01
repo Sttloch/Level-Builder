@@ -32,7 +32,7 @@ public class ProBuilderConverterTests
 
         var root = ProBuilderConverter.ConvertFloor(b, 0);
         Assert.IsNotNull(root);
-        Assert.AreEqual("Planta 0 (ProBuilder)", root.name);
+        Assert.AreEqual("Floor 0 (ProBuilder)", root.name);
         Assert.AreEqual(HideFlags.None, root.hideFlags & HideFlags.DontSave);
         var walls = root.transform.Find("Walls");
         var pb = walls.GetComponent<ProBuilderMesh>();
@@ -47,7 +47,7 @@ public class ProBuilderConverterTests
         Assert.IsNotNull(door.GetComponent<DoorEventRelay>());
         r.Regenerate();
         Assert.IsNull(go.transform.Find("Floor 0"));
-        Assert.IsNotNull(go.transform.Find("Planta 0 (ProBuilder)"));
+        Assert.IsNotNull(go.transform.Find("Floor 0 (ProBuilder)"));
         Assert.AreSame(door, r.FindDoor(o.id));
     }
 }

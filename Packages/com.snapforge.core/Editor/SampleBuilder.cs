@@ -16,7 +16,7 @@ namespace SnapForge.Editor
 
         public static Building Build(Transform parent, MaterialLibrary lib)
         {
-            var go = new GameObject("Edificio de ejemplo");
+            var go = new GameObject("Sample Building");
             if (parent != null) go.transform.SetParent(parent, false);
             var b = go.AddComponent<Building>();
             b.library = lib;
@@ -70,14 +70,15 @@ namespace SnapForge.Editor
             Debug.LogError($"SampleBuilder: no wall through {p}");
         }
 
-        static Material M(MaterialLibrary lib, string name) => lib.entries.Find(e => e.name == name)?.material;
+        static Material M(MaterialLibrary lib, string name, string legacyName) =>
+            (lib.entries.Find(e => e.name == name) ?? lib.entries.Find(e => e.name == legacyName))?.material;
 
         static void Paint(BuildingData d, MaterialLibrary lib)
         {
-            var light = M(lib, "Gris claro");
-            var dark = M(lib, "Gris oscuro");
-            var floor = M(lib, "Suelo");
-            var accent = M(lib, "Acento");
+            var light = M(lib, "Light Grey", "Gris claro");
+            var dark = M(lib, "Dark Grey", "Gris oscuro");
+            var floor = M(lib, "Floor", "Suelo");
+            var accent = M(lib, "Accent", "Acento");
             foreach (var f in d.floors)
             {
                 var regions = PlanarFaces.Compute(f).regions;

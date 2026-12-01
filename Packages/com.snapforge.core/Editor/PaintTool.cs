@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace SnapForge.Editor
 {
-    /// <summary>Undoable paint operations on face keys (one Undo step "Pintar" per call).</summary>
+    /// <summary>Undoable paint operations on face keys (one Undo step "Paint" per call).</summary>
     public static class PaintOps
     {
-        public const string UndoName = "Pintar";
+        public const string UndoName = "Paint";
 
         /// <summary>Paints one face. hit = world point of the hit; for regions its plan point is the seed.</summary>
         public static void PaintFace(Building b, FloorData f, string key, Material m, Vector3 hit) =>
@@ -53,13 +53,13 @@ namespace SnapForge.Editor
         }
     }
 
-    /// <summary>Readable Spanish names of face keys.</summary>
+    /// <summary>Readable names of face keys.</summary>
     public static class FaceNames
     {
         static readonly (string suffix, string name)[] Region =
         {
-            ("/floor/under", "Suelo – cara inferior"), ("/floor/edge", "Canto del forjado"),
-            ("/roof/edge", "Canto de cubierta"), ("/floor", "Suelo"), ("/ceiling", "Techo"), ("/roof", "Cubierta")
+            ("/floor/under", "Floor – underside"), ("/floor/edge", "Slab edge"),
+            ("/roof/edge", "Roof edge"), ("/floor", "Floor"), ("/ceiling", "Ceiling"), ("/roof", "Roof")
         };
 
         public static string Of(string key)
@@ -69,32 +69,32 @@ namespace SnapForge.Editor
             {
                 foreach (var (suffix, name) in Region)
                     if (key.EndsWith(suffix, StringComparison.Ordinal)) return name;
-                return "Suelo";
+                return "Floor";
             }
-            if (key.StartsWith("node:", StringComparison.Ordinal)) return "Unión";
+            if (key.StartsWith("node:", StringComparison.Ordinal)) return "Junction";
             int i = key.LastIndexOf('/');
             string part = i >= 0 ? key.Substring(i + 1) : key;
             if (key.StartsWith("stair:", StringComparison.Ordinal))
             {
                 switch (part)
                 {
-                    case "tread": return "Escalón – huella";
-                    case "riser": return "Escalón – contrahuella";
-                    case "side": return "Escalón – lateral";
-                    case "landing": return "Descansillo";
-                    case "rail": return "Barandilla";
-                    default: return "Escalera";
+                    case "tread": return "Step – tread";
+                    case "riser": return "Step – riser";
+                    case "side": return "Step – side";
+                    case "landing": return "Landing";
+                    case "rail": return "Railing";
+                    default: return "Stair";
                 }
             }
             switch (part)
             {
-                case "L": return "Pared – lado izquierdo";
-                case "R": return "Pared – lado derecho";
-                case "start": case "end": return "Pared – canto";
-                case "top": return "Pared – tapa";
-                case "jamb": return "Jamba";
-                case "sill": return "Alféizar";
-                case "threshold": return "Umbral";
+                case "L": return "Wall – left side";
+                case "R": return "Wall – right side";
+                case "start": case "end": return "Wall – end";
+                case "top": return "Wall – top";
+                case "jamb": return "Jamb";
+                case "sill": return "Sill";
+                case "threshold": return "Threshold";
                 default: return part;
             }
         }
@@ -104,7 +104,7 @@ namespace SnapForge.Editor
     /// Scene view tool to paint faces with the palette's active material. Hover: outline and name of the face.
     /// Click: that face. Shift+click: the whole piece. Alt+click (no drag): eyedropper; Alt+drag keeps orbiting.
     /// </summary>
-    [EditorTool("Pintar", typeof(Building))]
+    [EditorTool("Paint", typeof(Building))]
     public class PaintTool : EditorTool
     {
         const float DragPixels = 4f;
@@ -121,7 +121,7 @@ namespace SnapForge.Editor
 
         public override GUIContent toolbarIcon =>
             new GUIContent(EditorGUIUtility.IconContent("Grid.PaintTool").image,
-                "Pintar (Snap Forge): clic una cara, Shift+clic la pieza, Alt+clic cuentagotas");
+                "Paint (Snap Forge): click a face, Shift+click the whole piece, Alt+click eyedropper");
 
         public override void OnActivated()
         {
@@ -256,7 +256,7 @@ namespace SnapForge.Editor
         {
             if (hoverKey != null && hoverFloor != null) DrawOutline(b, hoverFloor, hoverKey);
 
-            string text = PaletteState.Active == null ? "Elige un material en la Paleta"
+            string text = PaletteState.Active == null ? "Pick a material in the Palette"
                 : hoverKey != null ? FaceNames.Of(hoverKey) : null;
             if (text == null) return;
             Handles.BeginGUI();

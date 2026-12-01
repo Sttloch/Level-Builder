@@ -24,9 +24,9 @@ namespace SnapForge.Editor
         /// <summary>Asks for confirmation, then converts the floor (Undo).</summary>
         public static void ConfirmAndConvert(Building b, int floorIndex)
         {
-            if (EditorUtility.DisplayDialog("Convertir a ProBuilder",
-                    "La planta dejará de generarse desde los datos: los cambios en paredes, aberturas o escaleras de esta planta ya no se verán. Se puede deshacer o usar \"Volver a generar\". ¿Continuar?",
-                    "Convertir", "Cancelar"))
+            if (EditorUtility.DisplayDialog("Convert to ProBuilder",
+                    "The floor will no longer be generated from the data: changes to this floor's walls, openings or stairs will no longer show. You can undo this or use \"Regenerate\". Continue?",
+                    "Convert", "Cancel"))
             {
                 var go = ConvertFloor(b, floorIndex);
                 if (go != null) Selection.activeGameObject = go;
@@ -46,8 +46,8 @@ namespace SnapForge.Editor
             var f = b.data.floors[floorIndex];
             root.name = BuildingInspector.ConvertedName(floorIndex);
             root.AddComponent<ConvertedFloorMarker>().floorId = f.id;
-            Undo.RegisterCreatedObjectUndo(root, "Convertir a ProBuilder");
-            BuildingEditorUtil.Mutate(b, "Convertir a ProBuilder", floorIndex, () => b.convertedFloors.Add(f.id));
+            Undo.RegisterCreatedObjectUndo(root, "Convert to ProBuilder");
+            BuildingEditorUtil.Mutate(b, "Convert to ProBuilder", floorIndex, () => b.convertedFloors.Add(f.id));
             Undo.CollapseUndoOperations(group);
             return root;
         }
@@ -85,14 +85,14 @@ namespace SnapForge.Editor
         static Building SelectedBuilding() =>
             Selection.activeGameObject != null ? Selection.activeGameObject.GetComponentInParent<Building>() : null;
 
-        [MenuItem("GameObject/Snap Forge/Convertir planta activa a ProBuilder", false, 30)]
+        [MenuItem("GameObject/Snap Forge/Convert Active Floor to ProBuilder", false, 30)]
         static void ConvertActiveFromMenu()
         {
             var b = SelectedBuilding();
             if (b != null) ConfirmAndConvert(b, BuildingEditorUtil.ActiveFloorIndex(b));
         }
 
-        [MenuItem("GameObject/Snap Forge/Convertir planta activa a ProBuilder", true)]
+        [MenuItem("GameObject/Snap Forge/Convert Active Floor to ProBuilder", true)]
         static bool ConvertActiveValidate()
         {
             var b = SelectedBuilding();

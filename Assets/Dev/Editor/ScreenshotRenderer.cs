@@ -11,7 +11,7 @@ namespace Dev
     public static class ScreenshotRenderer
     {
         const string LibFolder = "Assets/__Shots";
-        const int W = 1600, H = 900;
+        static int W = 1600, H = 900;
 
         public static void Render()
         {
@@ -34,7 +34,7 @@ namespace Dev
             var lib = DefaultLibrary.CreateOrGet(LibFolder);
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.transform.position = new Vector3(5f, -0.01f, 3f);
-            ground.transform.localScale = new Vector3(4f, 1f, 4f);
+            ground.transform.localScale = new Vector3(12f, 1f, 12f);
             var gm = new Material(Shader.Find("Standard")) { color = new Color(0.42f, 0.48f, 0.38f) };
             ground.GetComponent<Renderer>().sharedMaterial = gm;
 
@@ -47,6 +47,15 @@ namespace Dev
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.62f, 0.74f, 0.86f);
             cam.fieldOfView = 50f;
+
+            if (!string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("SF_MARKETING")))
+            {
+                W = 2400; H = 1600;
+                Shot(cam, outDir, "m_hero_a", new Vector3(15f, 8f, -12f), new Vector3(5f, 2.2f, 3.5f), 42f);
+                Shot(cam, outDir, "m_hero_b", new Vector3(-7f, 9f, -9f), new Vector3(5f, 2f, 3.5f), 45f);
+                Shot(cam, outDir, "m_hero_c", new Vector3(-12f, 11f, -15f), new Vector3(1.8f, 2.5f, 7f), 45f);
+                W = 1600; H = 900;
+            }
 
             Shot(cam, outDir, "01_exterior_sur", new Vector3(14f, 7f, -11f), new Vector3(4.5f, 2.5f, 3f));
             Shot(cam, outDir, "02_exterior_balcon", new Vector3(3f, 4.5f, -9f), new Vector3(7.5f, 3.5f, 0f));

@@ -1,5 +1,5 @@
 # Snap Forge
 
-La guía completa está en el [README del paquete](../README.md): instalación, primeros pasos, referencia de herramientas, puertas en runtime, escaleras, materiales, horneado, ProBuilder y limitaciones conocidas.
+The full guide is in the [package README](../README.md) ([Español](../README.es.md)). It covers installation, getting started, the tool reference, runtime doors, stairs, materials, baking, ProBuilder and known limitations.
 
-Repositorio: https://github.com/Sttloch/Snap-Forge
+Repository: https://github.com/Sttloch/Snap-Forge

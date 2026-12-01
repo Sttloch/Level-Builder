@@ -82,7 +82,7 @@ namespace SnapForge.Editor
                 var offset = m.HasProperty(from.mainTex) ? m.GetTextureOffset(from.mainTex) : Vector2.zero;
                 Texture nrm = m.HasProperty(from.normal) ? m.GetTexture(from.normal) : null;
 
-                Undo.RecordObject(m, "Adaptar materiales");
+                Undo.RecordObject(m, "Adapt Materials");
                 m.shader = shader;
                 if (color.HasValue && m.HasProperty(to.color)) m.SetColor(to.color, color.Value);
                 if (m.HasProperty(to.mainTex))
@@ -101,11 +101,11 @@ namespace SnapForge.Editor
                 n++;
             }
             if (skipped > 0)
-                Debug.LogWarning($"Snap Forge: {skipped} material(es) de un paquete de solo lectura no se adaptaron; copia la biblioteca a Assets/.");
+                Debug.LogWarning($"Snap Forge: {skipped} material(s) from a read-only package were not adapted; copy the library to Assets/.");
             return n;
         }
 
-        [MenuItem("Tools/Snap Forge/Adaptar materiales al render pipeline")]
+        [MenuItem("Tools/Snap Forge/Adapt Materials to Render Pipeline")]
         static void AdaptFromMenu()
         {
             var libs = new HashSet<MaterialLibrary>();
@@ -118,7 +118,7 @@ namespace SnapForge.Editor
             int n = 0;
             foreach (var l in libs) n += Adapt(l);
             AssetDatabase.SaveAssets();
-            Debug.Log($"Snap Forge: {n} material(es) adaptado(s) al render pipeline.");
+            Debug.Log($"Snap Forge: {n} material(s) adapted to the render pipeline.");
         }
 
         static PipelineMaterialAdapter()
@@ -137,7 +137,7 @@ namespace SnapForge.Editor
             foreach (var l in libs) n += Adapt(l);
             if (n == 0) return;
             AssetDatabase.SaveAssets();
-            Debug.Log($"Snap Forge: {n} material(es) de la escena \"{scene.name}\" adaptado(s) al render pipeline.");
+            Debug.Log($"Snap Forge: {n} material(s) in scene \"{scene.name}\" adapted to the render pipeline.");
         }
     }
 }

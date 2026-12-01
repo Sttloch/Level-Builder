@@ -98,27 +98,27 @@ public class PaintOpsTests
         Assert.IsNull(s2.materials?.top);
     }
 
-    [Test] public void FaceNames_ReadableSpanish()
+    [Test] public void FaceNames_ReadableEnglish()
     {
-        Assert.AreEqual("Pared – lado izquierdo", FaceNames.Of("abc/L"));
-        Assert.AreEqual("Pared – lado derecho", FaceNames.Of("abc/R"));
-        Assert.AreEqual("Pared – canto", FaceNames.Of("abc/start"));
-        Assert.AreEqual("Pared – tapa", FaceNames.Of("abc/top"));
-        Assert.AreEqual("Unión", FaceNames.Of("node:n1/side"));
-        Assert.AreEqual("Suelo", FaceNames.Of("region:k/1/floor"));
-        Assert.AreEqual("Suelo – cara inferior", FaceNames.Of("region:k/floor/under"));
-        Assert.AreEqual("Canto del forjado", FaceNames.Of("region:k/floor/edge"));
-        Assert.AreEqual("Techo", FaceNames.Of("region:k/ceiling"));
-        Assert.AreEqual("Cubierta", FaceNames.Of("region:k/roof"));
-        Assert.AreEqual("Canto de cubierta", FaceNames.Of("region:k/roof/edge"));
-        Assert.AreEqual("Jamba", FaceNames.Of("o1/jamb"));
-        Assert.AreEqual("Alféizar", FaceNames.Of("o1/sill"));
-        Assert.AreEqual("Umbral", FaceNames.Of("o1/threshold"));
-        Assert.AreEqual("Escalón – huella", FaceNames.Of("stair:s/tread"));
-        Assert.AreEqual("Escalón – contrahuella", FaceNames.Of("stair:s/riser"));
-        Assert.AreEqual("Escalón – lateral", FaceNames.Of("stair:s/side"));
-        Assert.AreEqual("Descansillo", FaceNames.Of("stair:s/landing"));
-        Assert.AreEqual("Barandilla", FaceNames.Of("stair:s/rail"));
+        Assert.AreEqual("Wall – left side", FaceNames.Of("abc/L"));
+        Assert.AreEqual("Wall – right side", FaceNames.Of("abc/R"));
+        Assert.AreEqual("Wall – end", FaceNames.Of("abc/start"));
+        Assert.AreEqual("Wall – top", FaceNames.Of("abc/top"));
+        Assert.AreEqual("Junction", FaceNames.Of("node:n1/side"));
+        Assert.AreEqual("Floor", FaceNames.Of("region:k/1/floor"));
+        Assert.AreEqual("Floor – underside", FaceNames.Of("region:k/floor/under"));
+        Assert.AreEqual("Slab edge", FaceNames.Of("region:k/floor/edge"));
+        Assert.AreEqual("Ceiling", FaceNames.Of("region:k/ceiling"));
+        Assert.AreEqual("Roof", FaceNames.Of("region:k/roof"));
+        Assert.AreEqual("Roof edge", FaceNames.Of("region:k/roof/edge"));
+        Assert.AreEqual("Jamb", FaceNames.Of("o1/jamb"));
+        Assert.AreEqual("Sill", FaceNames.Of("o1/sill"));
+        Assert.AreEqual("Threshold", FaceNames.Of("o1/threshold"));
+        Assert.AreEqual("Step – tread", FaceNames.Of("stair:s/tread"));
+        Assert.AreEqual("Step – riser", FaceNames.Of("stair:s/riser"));
+        Assert.AreEqual("Step – side", FaceNames.Of("stair:s/side"));
+        Assert.AreEqual("Landing", FaceNames.Of("stair:s/landing"));
+        Assert.AreEqual("Railing", FaceNames.Of("stair:s/rail"));
     }
 
     [Test] public void PaintFace_NodeTop_PaintsTopOfEveryIncidentSegment()

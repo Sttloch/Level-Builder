@@ -168,17 +168,17 @@ namespace SnapForge.Editor
         }
 
         public static string TypeName(OpeningType t) =>
-            t == OpeningType.Door ? "puerta" : t == OpeningType.Window ? "ventana" : "hueco";
+            t == OpeningType.Door ? "door" : t == OpeningType.Window ? "window" : "empty opening";
 
         public static string IssueText(OpeningIssue issue)
         {
             switch (issue)
             {
-                case OpeningIssue.TooSmall: return "Demasiado pequeña (mínimo 0.3 m)";
-                case OpeningIssue.OutsideWall: return "Fuera de la pared";
-                case OpeningIssue.IntoJoint: return "Invade la unión con otra pared";
-                case OpeningIssue.TooTall: return "Demasiado alta para la pared";
-                case OpeningIssue.Overlap: return "Se solapa con otra abertura";
+                case OpeningIssue.TooSmall: return "Too small (minimum 0.3 m)";
+                case OpeningIssue.OutsideWall: return "Outside the wall";
+                case OpeningIssue.IntoJoint: return "Overlaps the joint with another wall";
+                case OpeningIssue.TooTall: return "Too tall for the wall";
+                case OpeningIssue.Overlap: return "Overlaps another opening";
                 default: return "";
             }
         }
@@ -188,7 +188,7 @@ namespace SnapForge.Editor
         {
             var f = b.data.floors[floorIndex];
             if (f.GetSegment(segmentId) == null || o == null) return null;
-            BuildingEditorUtil.Mutate(b, "Colocar " + TypeName(o.type), floorIndex,
+            BuildingEditorUtil.Mutate(b, "Place " + TypeName(o.type), floorIndex,
                 () => b.data.AddOpening(f, segmentId, o));
             return o;
         }
@@ -216,7 +216,7 @@ namespace SnapForge.Editor
         {
             var f = b.data.floors[floorIndex];
             if (b.data.FindOpening(f, openingId).o == null) return false;
-            BuildingEditorUtil.Mutate(b, "Tipo de abertura", floorIndex,
+            BuildingEditorUtil.Mutate(b, "Opening Type", floorIndex,
                 () => ApplyType(b.data.FindOpening(f, openingId).o, t));
             return true;
         }
@@ -226,7 +226,7 @@ namespace SnapForge.Editor
         {
             var f = b.data.floors[floorIndex];
             if (b.data.FindOpening(f, openingId).o == null) return false;
-            BuildingEditorUtil.Mutate(b, "Borrar abertura", floorIndex, () => b.data.RemoveOpening(f, openingId));
+            BuildingEditorUtil.Mutate(b, "Delete Opening", floorIndex, () => b.data.RemoveOpening(f, openingId));
             return true;
         }
     }

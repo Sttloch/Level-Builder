@@ -12,7 +12,7 @@ namespace SnapForge.Editor
     /// move together; on release it merges into a node / splits walls it touches or crosses); click a node to
     /// select it, click the selected node again to start a wall from it; Delete removes the selected node / segment.
     /// </summary>
-    [EditorTool("Paredes", typeof(Building))]
+    [EditorTool("Walls", typeof(Building))]
     public class WallTool : EditorTool
     {
         public const float Grid = 0.5f;
@@ -44,7 +44,7 @@ namespace SnapForge.Editor
 
         public override GUIContent toolbarIcon =>
             new GUIContent(EditorGUIUtility.IconContent("EditCollider").image,
-                "Paredes (Snap Forge): clic dibuja, doble clic en pared la divide, clic en nodo lo selecciona, arrastra nodos para moverlos. Con una pared seleccionada, arrastra el tirador superior para cambiar su altura");
+                "Walls (Snap Forge): click draws, double-click a wall splits it, click a node selects it, drag nodes to move them. With a wall selected, drag the top handle to change its height");
 
         public override void OnActivated()
         {
@@ -141,7 +141,7 @@ namespace SnapForge.Editor
             }
             WallSelection.Clear();
             if (session.WouldAddSegment(cursor))
-                BuildingEditorUtil.Mutate(b, "Dibujar pared", fi, () => session.Click(cursor));
+                BuildingEditorUtil.Mutate(b, "Draw Wall", fi, () => session.Click(cursor));
             else
                 session.Click(cursor); // first point / repeated point: no data change, no Undo entry
         }
@@ -211,7 +211,7 @@ namespace SnapForge.Editor
             if ((at - a).magnitude <= BuildingData.MergeTolerance || (at - c).magnitude <= BuildingData.MergeTolerance)
                 return;
             WallNode created = null;
-            BuildingEditorUtil.Mutate(b, "Dividir pared", fi, () => created = data.SplitSegment(f, seg.id, at));
+            BuildingEditorUtil.Mutate(b, "Split Wall", fi, () => created = data.SplitSegment(f, seg.id, at));
             if (created != null) WallSelection.SelectNode(b, f, created.id);
         }
 
@@ -267,7 +267,7 @@ namespace SnapForge.Editor
         void RemoveLastPoint(Building b, int fi)
         {
             if (session.RemoveLastPointChangesData)
-                BuildingEditorUtil.Mutate(b, "Quitar punto", fi, () => session.RemoveLastPoint());
+                BuildingEditorUtil.Mutate(b, "Remove Point", fi, () => session.RemoveLastPoint());
             else
                 session.RemoveLastPoint(); // only drops the point / cancels: no data change, no Undo entry
         }
@@ -281,9 +281,9 @@ namespace SnapForge.Editor
             var node = WallSelection.Node(b);
             var seg = WallSelection.Segment(b);
             if (node != null)
-                BuildingEditorUtil.Mutate(b, "Eliminar nodo", fi, () => data.RemoveNode(f, node.id));
+                BuildingEditorUtil.Mutate(b, "Remove Node", fi, () => data.RemoveNode(f, node.id));
             else
-                BuildingEditorUtil.Mutate(b, "Quitar pared", fi, () => data.RemoveWall(f, seg.id));
+                BuildingEditorUtil.Mutate(b, "Remove Wall", fi, () => data.RemoveWall(f, seg.id));
             WallSelection.Clear();
             session.Finish();
             return true;
@@ -347,10 +347,10 @@ namespace SnapForge.Editor
                     if (heightUndoGroup < 0)
                     {
                         Undo.IncrementCurrentGroup();
-                        Undo.SetCurrentGroupName("Altura de pared");
+                        Undo.SetCurrentGroupName("Wall Height");
                         heightUndoGroup = Undo.GetCurrentGroup();
                     }
-                    BuildingEditorUtil.Mutate(b, "Altura de pared", fi, () =>
+                    BuildingEditorUtil.Mutate(b, "Wall Height", fi, () =>
                     {
                         var s = b.data.floors[fi].GetSegment(segId);
                         if (s != null) ApplyHeight(s, nh, b.data.floors[fi].height);
@@ -364,7 +364,7 @@ namespace SnapForge.Editor
             {
                 float shown = seg.Height(f);
                 Handles.Label(top + up * size * 2f,
-                    shown <= WallSegment.HeightTol ? "Borde sin pared" : shown.ToString("0.00") + " m");
+                    shown <= WallSegment.HeightTol ? "No-wall edge" : shown.ToString("0.00") + " m");
             }
         }
 
@@ -406,7 +406,7 @@ namespace SnapForge.Editor
                     pressMouse = mouse;
                     pressDragged = false;
                     Undo.IncrementCurrentGroup();
-                    Undo.SetCurrentGroupName("Mover nodo");
+                    Undo.SetCurrentGroupName("Move Node");
                     pressUndoGroup = Undo.GetCurrentGroup();
                 }
 
@@ -417,7 +417,7 @@ namespace SnapForge.Editor
                     {
                         if (!(e.control || e.command)) p = WallSnap.Snap(f, p, Grid, out _, out _, n.id);
                         if ((p - n.position).sqrMagnitude > 1e-8f)
-                            BuildingEditorUtil.Mutate(b, "Mover nodo", isLinked ? -1 : fi, () => data.MoveNode(f, n.id, p));
+                            BuildingEditorUtil.Mutate(b, "Move Node", isLinked ? -1 : fi, () => data.MoveNode(f, n.id, p));
                     }
                 }
 
@@ -427,7 +427,7 @@ namespace SnapForge.Editor
                     {
                         // Restore planarity on every floor of the moved column (merge / split / crossings),
                         // inside the drag's Undo group, then collapse: whole drag = one Undo step.
-                        BuildingEditorUtil.Mutate(b, "Mover nodo", isLinked ? -1 : fi, () => data.ResolveLinkedColumn(n.id));
+                        BuildingEditorUtil.Mutate(b, "Move Node", isLinked ? -1 : fi, () => data.ResolveLinkedColumn(n.id));
                         Undo.CollapseUndoOperations(pressUndoGroup);
                     }
                     else if (pressWasSelected)

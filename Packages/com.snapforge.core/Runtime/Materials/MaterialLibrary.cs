@@ -6,7 +6,7 @@ namespace SnapForge
 {
     /// <summary>Materials available for painting, with the real-world size (metres) each texture covers.
     /// Asset creation happens in the Editor.</summary>
-    [CreateAssetMenu(menuName = "SnapForge/Biblioteca de materiales", fileName = "BibliotecaMateriales")]
+    [CreateAssetMenu(menuName = "SnapForge/Material Library", fileName = "MaterialLibrary")]
     public class MaterialLibrary : ScriptableObject
     {
         [Serializable]
@@ -20,7 +20,7 @@ namespace SnapForge
         }
 
         public List<Entry> entries = new List<Entry>();
-        public string saveFolder = "Assets/SnapForge/Materiales";
+        public string saveFolder = "Assets/SnapForge/Materials";
         /// <summary>Editor: when a scene with a Building using this library opens, its materials are switched to the
         /// active render pipeline's Lit shader (Built-in Standard &lt;-&gt; URP/HDRP Lit).</summary>
         public bool adaptToPipeline;

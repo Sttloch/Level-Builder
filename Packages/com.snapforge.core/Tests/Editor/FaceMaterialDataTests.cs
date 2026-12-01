@@ -201,7 +201,7 @@ public class FaceMaterialDataTests
         {
             Assert.AreEqual(Vector2.one, lib.SizeOf(m1));
             Assert.AreEqual(Vector2.one, lib.SizeOf(null));
-            Assert.AreEqual("Assets/SnapForge/Materiales", lib.saveFolder);
+            Assert.AreEqual("Assets/SnapForge/Materials", lib.saveFolder);
             var e = lib.Add(m1);
             Assert.AreEqual("M1", e.name);
             e.size = new Vector2(2f, 3f);

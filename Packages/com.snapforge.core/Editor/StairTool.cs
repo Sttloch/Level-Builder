@@ -7,22 +7,22 @@ using UnityEngine;
 
 namespace SnapForge.Editor
 {
-    /// <summary>Spanish texts for stair validation issues, shared by the stair tool and the inspector.</summary>
+    /// <summary>Texts for stair validation issues, shared by the stair tool and the inspector.</summary>
     static class StairIssueText
     {
-        public const string NoFloorAboveHelp = "Añade una planta encima para crear una escalera";
+        public const string NoFloorAboveHelp = "Add a floor above to create a stair";
 
         public static string Of(StairIssue issue)
         {
             switch (issue)
             {
-                case StairIssue.RouteInvalid: return "Ruta no válida (giro demasiado cerrado o esquinas demasiado juntas)";
-                case StairIssue.NoFloorAbove: return "No hay planta encima";
-                case StairIssue.DepartureBlocked: return "La salida está bloqueada";
-                case StairIssue.ArrivalBlocked: return "La llegada está bloqueada";
-                case StairIssue.Collision: return "Los escalones chocan con una pared, una puerta u otra escalera";
-                case StairIssue.HoleCrossesWall: return "El hueco del techo cruza una pared";
-                case StairIssue.HoleOutsideFloor: return "No hay suelo en la planta de arriba sobre la escalera";
+                case StairIssue.RouteInvalid: return "Invalid route (turn too sharp or corners too close)";
+                case StairIssue.NoFloorAbove: return "No floor above";
+                case StairIssue.DepartureBlocked: return "The departure is blocked";
+                case StairIssue.ArrivalBlocked: return "The arrival is blocked";
+                case StairIssue.Collision: return "The steps collide with a wall, a door or another stair";
+                case StairIssue.HoleCrossesWall: return "The ceiling hole crosses a wall";
+                case StairIssue.HoleOutsideFloor: return "There is no floor on the upper floor above the stair";
                 default: return issue.ToString();
             }
         }
@@ -85,7 +85,7 @@ namespace SnapForge.Editor
     /// Scene view tool to draw and edit stairs from the active floor to the one above.
     /// Drawing: click = Corner point, Shift+click = Smooth (curve) point, Backspace = remove the last point,
     /// Enter = finish with the hovered point as the last one (what the preview shows), double click = finish at the
-    /// clicked point (one Undo step "Crear escalera"), Esc = cancel. Live preview of the pieces
+    /// clicked point (one Undo step "Create Stair"), Esc = cancel. Live preview of the pieces
     /// (green valid / red invalid, with the reasons) and the real run length. Points snap to the wall grid
     /// (Ctrl/Cmd: no snap).
     /// Editing: click a stair to select it (a click on empty space only deselects); drag its points to move them (one Undo step per drag); click a point to
@@ -93,7 +93,7 @@ namespace SnapForge.Editor
     /// side handle at the start: width. Never deletes the Building. Without a floor above the active one the tool
     /// only shows a message and ignores clicks on empty space.
     /// </summary>
-    [EditorTool("Escaleras", typeof(Building))]
+    [EditorTool("Stairs", typeof(Building))]
     public class StairTool : EditorTool
     {
         const float PickPixels = 10f;
@@ -138,7 +138,7 @@ namespace SnapForge.Editor
 
         public override GUIContent toolbarIcon =>
             new GUIContent(EditorGUIUtility.IconContent("TransformTool").image,
-                "Escaleras (Snap Forge): clic añade puntos, Shift+clic punto de curva, Enter / doble clic termina");
+                "Stairs (Snap Forge): click adds points, Shift+click curve point, Enter / double-click finishes");
 
         public override void OnActivated()
         {
@@ -303,7 +303,7 @@ namespace SnapForge.Editor
             if (count < 2) return;
             StairData created = null;
             Undo.IncrementCurrentGroup();
-            BuildingEditorUtil.Mutate(b, "Crear escalera", fi, () =>
+            BuildingEditorUtil.Mutate(b, "Create Stair", fi, () =>
                 created = hover.HasValue ? session.Finish(b.data, hover.Value) : session.Finish(b.data));
             if (created != null) StairSelection.Select(b, created.id);
             previewDirty = true;
@@ -372,7 +372,7 @@ namespace SnapForge.Editor
                     {
                         pressDragged = true;
                         Undo.IncrementCurrentGroup();
-                        Undo.SetCurrentGroupName("Mover punto de escalera");
+                        Undo.SetCurrentGroupName("Move Stair Point");
                         pressUndoGroup = Undo.GetCurrentGroup();
                     }
                     if (pressDragged && BuildingEditorUtil.GuiToPlan(b, mouse, f.elevation, out var p))
@@ -380,7 +380,7 @@ namespace SnapForge.Editor
                         p = Snap(e, p);
                         int idx = i;
                         if ((p - route[i].position).sqrMagnitude > 1e-8f)
-                            BuildingEditorUtil.Mutate(b, "Mover punto de escalera", fi, () => b.data.MoveStairPoint(sid, idx, p));
+                            BuildingEditorUtil.Mutate(b, "Move Stair Point", fi, () => b.data.MoveStairPoint(sid, idx, p));
                     }
                 }
 
@@ -430,11 +430,11 @@ namespace SnapForge.Editor
             if (widthUndoGroup < 0)
             {
                 Undo.IncrementCurrentGroup();
-                Undo.SetCurrentGroupName("Ancho de escalera");
+                Undo.SetCurrentGroupName("Stair Width");
                 widthUndoGroup = Undo.GetCurrentGroup();
             }
             string sid = s.id;
-            BuildingEditorUtil.Mutate(b, "Ancho de escalera", fi, () =>
+            BuildingEditorUtil.Mutate(b, "Stair Width", fi, () =>
             {
                 var st = b.data.FindStair(sid);
                 if (st == null) return;
@@ -483,11 +483,11 @@ namespace SnapForge.Editor
             if (marginUndoGroup < 0)
             {
                 Undo.IncrementCurrentGroup();
-                Undo.SetCurrentGroupName("Margen del hueco");
+                Undo.SetCurrentGroupName("Hole Margin");
                 marginUndoGroup = Undo.GetCurrentGroup();
             }
             string sid = s.id;
-            BuildingEditorUtil.Mutate(b, "Margen del hueco", fi, () =>
+            BuildingEditorUtil.Mutate(b, "Hole Margin", fi, () =>
             {
                 var st = b.data.FindStair(sid);
                 if (st == null) return;
@@ -511,13 +511,13 @@ namespace SnapForge.Editor
                 // A point is selected: remove it only while the route keeps at least 2 points (never the stair).
                 if (s.route.Count > 2)
                 {
-                    BuildingEditorUtil.Mutate(b, "Quitar punto de escalera", fi, () => b.data.RemoveStairPoint(sid, point));
+                    BuildingEditorUtil.Mutate(b, "Remove Stair Point", fi, () => b.data.RemoveStairPoint(sid, point));
                     StairSelection.Select(b, sid, -1);
                 }
             }
             else
             {
-                BuildingEditorUtil.Mutate(b, "Borrar escalera", fi, () => b.data.RemoveStair(sid));
+                BuildingEditorUtil.Mutate(b, "Delete Stair", fi, () => b.data.RemoveStair(sid));
                 StairSelection.Clear();
             }
             ResetPress();
@@ -647,7 +647,7 @@ namespace SnapForge.Editor
             Handles.DrawSolidDisc(c, b.transform.up, HandleUtility.GetHandleSize(c) * 0.05f);
 
             var L = previewValidation.layout;
-            string text = "Longitud: " + (L != null ? L.runLength : 0f).ToString("0.00") + " m";
+            string text = "Length: " + (L != null ? L.runLength : 0f).ToString("0.00") + " m";
             if (!previewValidation.Valid) text = StairIssueText.Join(previewValidation.issues) + "\n" + text;
             Handles.Label(BuildingEditorUtil.PlanToWorld(b, cursor, f.elevation + 0.3f), text, EditorStyles.whiteBoldLabel);
         }

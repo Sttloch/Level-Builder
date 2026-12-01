@@ -27,12 +27,12 @@ namespace Dev
             if (playerType == null)
             {
                 Prepare();
-                Debug.LogWarning("SampleGenerator: script del jugador copiado; vuelve a ejecutar tras compilar.");
+                Debug.LogWarning("SampleGenerator: player script copied; run again after compiling.");
                 return;
             }
 
             var lib = DefaultLibrary.CreateOrGet(Temp);
-            lib.saveFolder = "Assets/SnapForge/Materiales"; // the temp folder does not exist once imported
+            lib.saveFolder = "Assets/SnapForge/Materials"; // the temp folder does not exist once imported
             lib.adaptToPipeline = true; // Standard materials switch to URP/HDRP Lit when the scene opens
             EditorUtility.SetDirty(lib);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -43,10 +43,10 @@ namespace Dev
             light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            ground.name = "Terreno";
+            ground.name = "Ground";
             ground.transform.position = new Vector3(5f, -0.02f, 4f);
             ground.transform.localScale = new Vector3(6f, 1f, 6f);
-            var dark = lib.entries.Find(e => e.name == "Gris oscuro")?.material;
+            var dark = lib.entries.Find(e => e.name == "Dark Grey")?.material;
             if (dark != null) ground.GetComponent<MeshRenderer>().sharedMaterial = dark;
 
             SampleBuilder.Build(null, lib);

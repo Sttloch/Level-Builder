@@ -57,7 +57,7 @@ public class ConvertedFloorTests
     {
         var f = Square();
         b.convertedFloors.Add(f.id);
-        var user = new GameObject("Planta 0 (ProBuilder)");
+        var user = new GameObject("Floor 0 (ProBuilder)");
         user.transform.SetParent(go.transform, false);
         r.Regenerate();
         r.Regenerate(0);
@@ -116,7 +116,7 @@ public class ConvertedFloorTests
     {
         var o = SquareWithDoor(out var f);
         var root = GeneratedCopy.CopyFloor(b, 0, go.transform);
-        root.name = "Planta 0 (ProBuilder)";
+        root.name = "Floor 0 (ProBuilder)";
         b.convertedFloors.Add(f.id);
         r.Regenerate();
         Assert.IsFalse(HasGenerated(0));

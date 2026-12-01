@@ -14,7 +14,7 @@ namespace SnapForge.Editor
     /// and, on windows and empty openings, sill (bottom, top fixed). Selected doors show their hinge edge. Delete/Backspace: delete the selected opening (never the Building).
     /// Esc: deselect. Type and preset are set from the overlay.
     /// </summary>
-    [EditorTool("Aberturas", typeof(Building))]
+    [EditorTool("Openings", typeof(Building))]
     public class OpeningTool : EditorTool
     {
         const float DragPixels = 4f;
@@ -77,7 +77,7 @@ namespace SnapForge.Editor
 
         public override GUIContent toolbarIcon =>
             new GUIContent(EditorGUIUtility.IconContent("RectTool").image,
-                "Aberturas (Snap Forge): clic en pared coloca, clic en abertura la selecciona, arrastra para moverla");
+                "Openings (Snap Forge): click a wall to place, click an opening to select it, drag to move it");
 
         public override void OnActivated()
         {
@@ -260,7 +260,7 @@ namespace SnapForge.Editor
                 if ((e.mousePosition - pressMouse).magnitude <= DragPixels) return;
                 pressDragged = true;
                 Undo.IncrementCurrentGroup();
-                Undo.SetCurrentGroupName("Mover abertura");
+                Undo.SetCurrentGroupName("Move Opening");
                 dragUndoGroup = Undo.GetCurrentGroup();
             }
             if (!MousePlan(b, f, e.mousePosition, out var plan)) return;
@@ -270,7 +270,7 @@ namespace SnapForge.Editor
             if (o == null) { pressedOpeningId = null; return; }
             if (seg.id == segId && Mathf.Abs(o.center - center) < 1e-5f) return;
             string oid = o.id;
-            BuildingEditorUtil.Mutate(b, "Mover abertura", fi, () => b.data.MoveOpening(f, oid, segId, center));
+            BuildingEditorUtil.Mutate(b, "Move Opening", fi, () => b.data.MoveOpening(f, oid, segId, center));
             layoutDirty = true;
         }
 
@@ -285,7 +285,7 @@ namespace SnapForge.Editor
         {
             if (handleUndoGroup >= 0) return;
             Undo.IncrementCurrentGroup();
-            Undo.SetCurrentGroupName("Tamaño de abertura");
+            Undo.SetCurrentGroupName("Opening Size");
             handleUndoGroup = Undo.GetCurrentGroup();
         }
 
@@ -335,7 +335,7 @@ namespace SnapForge.Editor
         void SetSize(Building b, FloorData f, int fi, string oid, System.Action<WallOpening> change)
         {
             BeginHandleUndo();
-            BuildingEditorUtil.Mutate(b, "Tamaño de abertura", fi, () =>
+            BuildingEditorUtil.Mutate(b, "Opening Size", fi, () =>
             {
                 var o = b.data.FindOpening(f, oid).o;
                 if (o != null) change(o);
@@ -450,7 +450,7 @@ namespace SnapForge.Editor
                 BuildingEditorUtil.PlanToWorld(b, p + n, f.elevation + r.v0));
             var foot = BuildingEditorUtil.PlanToWorld(b, p, f.elevation + r.v0);
             Handles.DrawSolidDisc(foot, b.transform.up, HandleUtility.GetHandleSize(foot) * 0.05f);
-            Handles.Label(BuildingEditorUtil.PlanToWorld(b, p, f.elevation + r.v1 + 0.15f), "Bisagra", EditorStyles.whiteMiniLabel);
+            Handles.Label(BuildingEditorUtil.PlanToWorld(b, p, f.elevation + r.v1 + 0.15f), "Hinge", EditorStyles.whiteMiniLabel);
         }
 
         static void DrawRect(Building b, FloorData f, Vector2 a, Vector2 dir, float u0, float u1, float v0, float v1, Color c, float width)

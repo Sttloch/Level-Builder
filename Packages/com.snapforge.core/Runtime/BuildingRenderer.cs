@@ -72,7 +72,7 @@ namespace SnapForge
         /// <summary>
         /// The generated <see cref="Door"/> of a valid door opening, or null (unknown id, not a door, invalid opening,
         /// not generated yet). Generated doors are rebuilt whenever the building regenerates: look the door up again
-        /// instead of caching it (the id is shown in the Building inspector, "Copiar id").
+        /// instead of caching it (the id is shown in the Building inspector, "Copy Id").
         /// </summary>
         public Door FindDoor(string openingId)
         {

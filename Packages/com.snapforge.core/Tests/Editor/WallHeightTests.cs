@@ -49,11 +49,11 @@ public class WallHeightTests
         string segId = b.data.AddSegment(f, new Vector2(0, 0), new Vector2(6, 0))[0].id;
         Undo.ClearAll();
         Undo.IncrementCurrentGroup();
-        Undo.SetCurrentGroupName("Altura de pared");
+        Undo.SetCurrentGroupName("Wall Height");
         int group = Undo.GetCurrentGroup();
 
         foreach (float h in new[] { 2f, 1.5f, 1f })
-            BuildingEditorUtil.Mutate(b, "Altura de pared", 0, () =>
+            BuildingEditorUtil.Mutate(b, "Wall Height", 0, () =>
             {
                 var fl = b.data.floors[0];
                 WallTool.ApplyHeight(fl.GetSegment(segId), h, fl.height);

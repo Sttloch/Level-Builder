@@ -11,11 +11,11 @@ namespace SnapForge.Editor
     /// </summary>
     public static class MeshBaker
     {
-        public const string BakedMessage = "Edificio horneado: deshornea para editar";
+        public const string BakedMessage = "Building baked: unbake to edit";
 
-        public static string DefaultFolder(Building b) => "Assets/SnapForge/Horneado/" + SafeName(b != null ? b.name : "Edificio");
+        public static string DefaultFolder(Building b) => "Assets/SnapForge/Baked/" + SafeName(b != null ? b.name : "Building");
 
-        public static string BakedName(int floorIndex) => "Planta " + floorIndex + " (horneada)";
+        public static string BakedName(int floorIndex) => "Floor " + floorIndex + " (baked)";
 
         /// <summary>Bakes every generated floor (converted floors are already saved and are skipped). No dialog; Undo.</summary>
         public static void Bake(Building b, string folder = null)
@@ -36,13 +36,13 @@ namespace SnapForge.Editor
                 int fi = i;
                 var root = GeneratedCopy.CopyFloor(b, i, b.transform, (go, mesh) =>
                 {
-                    var path = AssetDatabase.GenerateUniqueAssetPath(folder + "/Planta" + fi + "_" + SafeName(go.name) + ".asset");
+                    var path = AssetDatabase.GenerateUniqueAssetPath(folder + "/Floor" + fi + "_" + SafeName(go.name) + ".asset");
                     AssetDatabase.CreateAsset(mesh, path);
                     return mesh;
                 });
                 if (root == null)
                 {
-                    Debug.LogWarning("SnapForge: no se pudo hornear la planta " + i + " (" + b.data.floors[i].id + ")", b);
+                    Debug.LogWarning("SnapForge: could not bake floor " + i + " (" + b.data.floors[i].id + ")", b);
                     continue;
                 }
                 root.name = BakedName(i);
@@ -60,10 +60,10 @@ namespace SnapForge.Editor
                     }
                     if (changed) mr.sharedMaterials = mats;
                 }
-                Undo.RegisterCreatedObjectUndo(root, "Hornear edificio");
+                Undo.RegisterCreatedObjectUndo(root, "Bake Building");
             }
             AssetDatabase.SaveAssets();
-            BuildingEditorUtil.Mutate(b, "Hornear edificio", -1, () => { b.baked = true; b.bakedFolder = folder; });
+            BuildingEditorUtil.Mutate(b, "Bake Building", -1, () => { b.baked = true; b.bakedFolder = folder; });
             r.Regenerate(); // removes the generated floors
             Undo.CollapseUndoOperations(group);
         }
@@ -90,7 +90,7 @@ namespace SnapForge.Editor
                     && Directory.GetFileSystemEntries(folder).Length == 0)
                     AssetDatabase.DeleteAsset(folder);
             }
-            BuildingEditorUtil.Mutate(b, "Deshornear edificio", -1, () => b.baked = false);
+            BuildingEditorUtil.Mutate(b, "Unbake Building", -1, () => b.baked = false);
             var r = b.GetComponent<BuildingRenderer>();
             if (r != null) r.Regenerate();
             Undo.CollapseUndoOperations(group);
@@ -100,22 +100,22 @@ namespace SnapForge.Editor
         public static void ConfirmAndBake(Building b)
         {
             if (b == null) return;
-            if (EditorUtility.DisplayDialog("Hornear edificio",
-                    "Las mallas se guardarán como assets en " + DefaultFolder(b) +
-                    " y el edificio dejará de generarse desde los datos: no se podrá editar hasta deshornearlo. Se puede deshacer (los assets creados quedan en disco). ¿Continuar?",
-                    "Hornear", "Cancelar"))
+            if (EditorUtility.DisplayDialog("Bake Building",
+                    "The meshes will be saved as assets in " + DefaultFolder(b) +
+                    " and the building will no longer be generated from the data: it cannot be edited until unbaked. This can be undone (the created assets stay on disk). Continue?",
+                    "Bake", "Cancel"))
                 Bake(b);
         }
 
-        public const string PrefabMessage = "Deshornea dentro del prefab (abre el prefab)";
+        public const string PrefabMessage = "Unbake inside the prefab (open the prefab)";
 
-        /// <summary>Baked UI for the inspector and overlay: message and the "Deshornear" button only.</summary>
+        /// <summary>Baked UI for the inspector and overlay: message and the "Unbake" button only.</summary>
         public static void DrawBakedControls(Building b)
         {
             EditorGUILayout.HelpBox(BakedMessage + (string.IsNullOrEmpty(b.bakedFolder) ? "" : " (" + b.bakedFolder + ")"), MessageType.Info);
             if (BakedInPrefabAsset(b)) { EditorGUILayout.HelpBox(PrefabMessage, MessageType.Warning); return; }
             using (new EditorGUI.DisabledScope(EditorApplication.isPlaying))
-                if (GUILayout.Button("Deshornear")) ConfirmAndUnbake(b);
+                if (GUILayout.Button("Unbake")) ConfirmAndUnbake(b);
         }
 
         /// <summary>True if a baked root comes from a prefab asset (cannot be deleted from the instance).</summary>
@@ -132,11 +132,11 @@ namespace SnapForge.Editor
         public static void ConfirmAndUnbake(Building b)
         {
             if (b == null) return;
-            if (BakedInPrefabAsset(b)) { EditorUtility.DisplayDialog("Deshornear edificio", PrefabMessage, "Aceptar"); return; }
-            int choice = EditorUtility.DisplayDialogComplex("Deshornear edificio",
-                "Se borrarán las copias horneadas y el edificio volverá a generarse desde los datos. ¿Borrar también los assets horneados de " +
-                b.bakedFolder + "? Borrar los assets no se puede deshacer.",
-                "Deshornear y borrar assets", "Cancelar", "Deshornear y conservar assets");
+            if (BakedInPrefabAsset(b)) { EditorUtility.DisplayDialog("Unbake Building", PrefabMessage, "OK"); return; }
+            int choice = EditorUtility.DisplayDialogComplex("Unbake Building",
+                "The baked copies will be deleted and the building will be generated from the data again. Also delete the baked assets in " +
+                b.bakedFolder + "? Deleting the assets cannot be undone.",
+                "Unbake and Delete Assets", "Cancel", "Unbake and Keep Assets");
             if (choice == 0) Unbake(b, true);
             else if (choice == 2) Unbake(b, false);
         }
@@ -161,7 +161,7 @@ namespace SnapForge.Editor
         {
             if (saved.TryGetValue(m, out var done)) return done;
             var copy = new Material(m) { name = m.name, hideFlags = HideFlags.None };
-            var baseName = m.name.StartsWith("Snap Forge Glass", System.StringComparison.Ordinal) ? "Vidrio" : SafeName(m.name);
+            var baseName = m.name.StartsWith("Snap Forge Glass", System.StringComparison.Ordinal) ? "Glass" : SafeName(m.name);
             AssetDatabase.CreateAsset(copy, AssetDatabase.GenerateUniqueAssetPath(folder + "/" + baseName + ".mat"));
             saved[m] = copy;
             return copy;

@@ -152,7 +152,7 @@ namespace SnapForge.Editor
 
             var shader = PipelineLitShader();
             if (DetectPipeline() != Pipeline.BuiltIn && shader != null && shader.name == "Standard")
-                Debug.LogWarning("SnapForge: no se encontro el shader Lit del pipeline activo; se usa Standard.");
+                Debug.LogWarning("SnapForge: Lit shader of the active pipeline not found; using Standard.");
             var mat = new Material(shader) { name = baseName };
             Texture2D Get(MapKind k) => maps.TryGetValue(k, out var t) ? t : null;
 

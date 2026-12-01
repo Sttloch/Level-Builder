@@ -2,18 +2,42 @@
 
 ## [1.0.0]
 
-Primera versión estable. Resume los planes 1 a 5. Renombrado a Snap Forge.
+First stable release. It covers development plans 1 to 5, and the project was renamed to Snap Forge.
 
-### Añadido
-- **Edificios paramétricos**: dibujo de paredes sobre rejilla con imán a nodos y paredes, partir y quitar paredes, tirador de altura, balcones y pasarelas, varias plantas con nodos enlazados, suelos y techos generados, Undo en todo.
-- **Aberturas**: puertas (batiente y corredera), ventanas y huecos con jambas y dintel, validación y manipuladores; puertas en runtime con modos Proximity, Interact y Script, `Building.FindDoor`, eventos y soporte del Input System.
-- **Escaleras**: rectas, en L, en U y curvas, con descansillos, barandillas, rampa de colisión, hueco ajustable, validación y "Arreglar automáticamente".
-- **Materiales**: biblioteca y Paleta, herramienta Pintar por cara o por pieza con cuentagotas, texturas por sufijo, escala real, adaptación a URP/HDRP.
-- **Acabado**: horneado de mallas a assets con Deshornear, conversión de planta a ProBuilder (opcional), escena de ejemplo con un edificio de dos plantas, documentación y paquete .tgz.
+### Added
+- **Parametric buildings**:
+  - Wall drawing on a grid, with snapping to nodes and walls.
+  - Wall splitting and removal, plus a height handle.
+  - Balconies and walkways.
+  - Multiple floors with linked nodes.
+  - Generated floors and ceilings.
+  - Undo for every action.
+- **Openings**:
+  - Doors (hinged and sliding), windows and plain openings, with jambs and lintel.
+  - Validation and in-scene handles.
+  - Runtime doors with Proximity, Interact and Script modes.
+  - `Building.FindDoor`, door events and Input System support.
+- **Stairs**:
+  - Straight, L-shaped, U-shaped and curved stairs.
+  - Landings, railings and a collision ramp.
+  - Adjustable floor opening.
+  - Validation and "Fix automatically".
+- **Materials**:
+  - Material library and Palette window.
+  - Paint tool, per face or per piece, with an eyedropper.
+  - Textures detected by file suffix, real-world scale.
+  - URP/HDRP adaptation.
+- **Finishing**:
+  - Mesh baking to assets, with Unbake.
+  - Optional conversion of a floor to ProBuilder.
+  - Sample scene with a two-floor building.
+  - Documentation and a .tgz package.
+- Verified on Unity 2022.3.62f2, 6000.0 and 6000.6.
+- English editor interface (menus, inspectors, dialogs, sample assets). English and Spanish guides.
 
-### Corregido
-- La adaptación de materiales omite los materiales de paquetes no editables, ignora escenas no cargadas y activa `_NORMALMAP` en HDRP.
-- `BuildingRenderer` ya no lee el nombre del material por defecto en cada cara.
+### Fixed
+- Material adaptation now skips read-only package materials, ignores unloaded scenes and enables `_NORMALMAP` in HDRP.
+- `BuildingRenderer` no longer reads the default material name on every face.
 
-### Limitaciones conocidas
-Ver la sección correspondiente del README.
+### Known limitations
+See the corresponding section of the README.

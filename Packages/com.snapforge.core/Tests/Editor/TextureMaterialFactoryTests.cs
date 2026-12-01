@@ -130,7 +130,7 @@ namespace SnapForge.Tests
                 { MapKind.Albedo, MakeTexture(Root, "Brick_Albedo") },
                 { MapKind.Normal, MakeTexture(Root, "Brick_Normal") },
             };
-            var folder = Root + "/Sub/Materiales";
+            var folder = Root + "/Sub/Materials";
             var mat = TextureMaterialFactory.Create("Brick", maps, folder);
             Assert.IsNotNull(mat);
             Assert.AreEqual(TextureMaterialFactory.PipelineLitShader(), mat.shader);

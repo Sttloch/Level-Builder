@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 833894921}
   - component: {fileID: 833894920}
   m_Layer: 0
-  m_Name: Edificio de ejemplo
+  m_Name: Sample Building
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -166,7 +166,7 @@ MonoBehaviour:
   data:
     floors:
     - id: fb45b1326eed4c47b27af56fa9923a25
-      name: Planta 0
+      name: Floor 0
       elevation: 0
       height: 3
       slabThickness: 0.2
@@ -381,7 +381,7 @@ MonoBehaviour:
         ceiling: {fileID: 0}
         edge: {fileID: 0}
     - id: 155d026ab0104123ad4bd6cbe82cf192
-      name: Planta 1
+      name: Floor 1
       elevation: 3
       height: 3
       slabThickness: 0.2
@@ -806,7 +806,7 @@ GameObject:
   - component: {fileID: 1267214463}
   - component: {fileID: 1267214462}
   m_Layer: 0
-  m_Name: Terreno
+  m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

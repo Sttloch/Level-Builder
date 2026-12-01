@@ -23,7 +23,7 @@ namespace SnapForge
 
         public FloorData AddFloor()
         {
-            var f = new FloorData { id = IdUtil.New(), name = "Planta " + floors.Count };
+            var f = new FloorData { id = IdUtil.New(), name = "Floor " + floors.Count };
             if (floors.Count > 0)
             {
                 var prev = floors[floors.Count - 1];

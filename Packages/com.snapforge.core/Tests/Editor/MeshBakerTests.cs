@@ -7,7 +7,7 @@ using SnapForge.Editor;
 
 public class MeshBakerTests
 {
-    const string Folder = "Assets/SnapForgeTestsTmp/Horneado";
+    const string Folder = "Assets/SnapForgeTestsTmp/Baked";
     const string Root = "Assets/SnapForgeTestsTmp";
     GameObject go;
     BuildingRenderer r;
@@ -56,7 +56,7 @@ public class MeshBakerTests
         Assert.IsFalse(HasGenerated());
         var roots = go.GetComponentsInChildren<BakedFloorMarker>(true);
         Assert.AreEqual(1, roots.Length);
-        Assert.AreEqual("Planta 0 (horneada)", roots[0].name);
+        Assert.AreEqual("Floor 0 (baked)", roots[0].name);
         var filters = go.GetComponentsInChildren<MeshFilter>(true);
         Assert.Greater(filters.Length, 0);
         foreach (var t in go.GetComponentsInChildren<Transform>(true))
@@ -65,7 +65,7 @@ public class MeshBakerTests
         {
             Assert.IsNotNull(mf.sharedMesh, mf.name);
             Assert.IsTrue(EditorUtility.IsPersistent(mf.sharedMesh), mf.name);
-            StringAssert.StartsWith(Folder + "/Planta0_", AssetDatabase.GetAssetPath(mf.sharedMesh));
+            StringAssert.StartsWith(Folder + "/Floor0_", AssetDatabase.GetAssetPath(mf.sharedMesh));
         }
         foreach (var mr in go.GetComponentsInChildren<MeshRenderer>(true))
             foreach (var m in mr.sharedMaterials)
@@ -134,7 +134,7 @@ public class MeshBakerTests
     {
         Build();
         MeshBaker.Bake(b, Folder);
-        var path = Folder + "/Edificio.prefab";
+        var path = Folder + "/Building.prefab";
         var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
         Assert.IsNotNull(prefab);
         instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
